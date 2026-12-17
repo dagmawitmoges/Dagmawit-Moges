@@ -17,21 +17,21 @@ const Footer: React.FC = () => {
             <div className="flex gap-4">
               <a
                 href="mailto:dagmawitmoges@email.com"
-                className="bg-white/10 p-3 rounded-lg text-white hover:bg-vintage-600 transition-colors duration-200"
+                className="bg-white/10 p-3 text-white hover:bg-vintage-600 transition-colors duration-200"
                 aria-label="Email"
               >
                 <Mail size={20} />
               </a>
               <a
-                href="#"
-                className="bg-white/10 p-3 rounded-lg text-white hover:bg-vintage-600 transition-colors duration-200"
+                href="https://www.linkedin.com/in/dagmawit-moges-ali-8b355b291/"
+                className="bg-white/10 p-3 text-white hover:bg-vintage-600 transition-colors duration-200"
                 aria-label="LinkedIn"
               >
                 <Linkedin size={20} />
               </a>
               <a
-                href="#"
-                className="bg-white/10 p-3 rounded-lg text-white hover:bg-vintage-600 transition-colors duration-200"
+                href="https://github.com/dagmawitmoges"
+                className="bg-white/10 p-3 text-white hover:bg-vintage-600 transition-colors duration-200"
                 aria-label="GitHub"
               >
                 <Github size={20} />

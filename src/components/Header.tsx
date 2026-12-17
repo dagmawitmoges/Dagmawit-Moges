@@ -17,14 +17,14 @@ const Header: React.FC = () => {
   const navItems = [
     { label: 'About', href: '#about' },
     { label: 'Skills', href: '#skills' },
-    { label: 'Projects', href: '#projects' },
+    { label: 'Work', href: '#projects' },
     { label: 'Vision', href: '#vision' },
     { label: 'Contact', href: '#contact' }
   ];
 
   return (
     <header className={`fixed w-full top-0 z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-white/95 backdrop-blur-sm shadow-sm' : 'bg-transparent'
+      isScrolled ? 'bg-cream-50/95 backdrop-blur-sm shadow-sm' : 'bg-transparent'
     }`}>
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
@@ -38,7 +38,7 @@ const Header: React.FC = () => {
               <a
                 key={item.label}
                 href={item.href}
-                className="text-navy-700 hover:text-polo-600 transition-colors duration-200 font-medium"
+                className="text-navy-700 hover:text-vintage-600 transition-colors duration-200 font-medium"
               >
                 {item.label}
               </a>
@@ -48,6 +48,7 @@ const Header: React.FC = () => {
           {/* Mobile menu button */}
           <div className="md:hidden">
             <button
+              aria-label="Menu"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="text-navy-700 hover:text-vintage-600 transition-colors duration-200 font-medium"
             >

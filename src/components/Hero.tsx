@@ -1,49 +1,46 @@
-import React from 'react';
-import { ArrowDown, Mail } from 'lucide-react';
+const contents = [
+  { n: '01', label: 'About', href: '#about' },
+  { n: '02', label: 'Skills', href: '#skills' },
+  { n: '03', label: 'Work', href: '#projects' },
+  { n: '04', label: 'Vision', href: '#vision' },
+  { n: '05', label: 'Contact', href: '#contact' },
+];
 
-const Hero: React.FC = () => {
-  return (
-    <section className="min-h-screen flex items-center justify-center relative bg-gradient-to-br from-cream-50 to-cream-100">
-      <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-        <div className="space-y-8 animate-fade-in">
-          <h1 className="font-playfair text-5xl md:text-7xl font-bold text-navy-900 leading-tight">
-            Dagmawit Moges
-          </h1>
-          
-          <p className="text-xl md:text-2xl text-navy-700 font-light max-w-2xl mx-auto leading-relaxed">
-            Creative Thinker. Problem Solver. Project Builder.
-          </p>
-          
-          <p className="text-lg text-navy-600 max-w-3xl mx-auto">
-            Building bold ideas with logic, creativity, and style. Where technology meets elegance and innovation drives impact.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8">
-            <a
-              href="#contact"
-             className="group bg-navy-900 text-white px-8 py-3 rounded-sm font-medium hover:bg-vintage-700 transition-all duration-300 flex items-center gap-2"
-            >
-              <Mail size={20} />
-              Get in Touch
-              <span className="group-hover:translate-x-1 transition-transform duration-200">→</span>
-            </a>
-            
-            <a
-              href="https://drive.google.com/file/d/1hyGskS-AUZMWr_JjePPOUH7bZhq2BcmP/view?usp=drive_link"
-              download="Dagmawit_Moges_CV.pdf"
-              className="text-navy-700 hover:text-vintage-600 font-medium border border-navy-200 px-8 py-3 rounded-sm hover:border-vintage-300 transition-all duration-300"
-            >
-              Download CV
-            </a>
-          </div>
+const Hero = () => (
+  <section className="min-h-screen flex items-center bg-cream-50 pt-24 pb-12">
+    <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+      <div className="lg:col-span-8">
+        <p className="text-xs uppercase tracking-[0.3em] text-vintage-600 mb-6">Software engineer &middot; Addis Ababa</p>
+        <h1 className="font-playfair text-6xl sm:text-8xl lg:text-9xl font-medium text-navy-900 leading-[0.95]">
+          Dagmawit <span className="block italic text-vintage-600">Moges</span>
+        </h1>
+        <p className="font-playfair text-2xl md:text-3xl text-navy-800 mt-8 max-w-2xl leading-snug">
+          Building at the intersection of fashion and technology.
+        </p>
+        <div className="flex flex-wrap gap-6 items-center mt-10">
+          <a href="#projects" className="bg-navy-900 text-white px-8 py-3 font-medium hover:bg-vintage-700 transition-colors">
+            See my work
+          </a>
+          <a
+            href="https://drive.google.com/file/d/1hyGskS-AUZMWr_JjePPOUH7bZhq2BcmP/view?usp=drive_link"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-navy-900 font-medium underline underline-offset-8 decoration-navy-300 hover:decoration-vintage-600"
+          >
+            Download CV
+          </a>
         </div>
       </div>
-
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-        <ArrowDown className="text-navy-400" size={24} />
-      </div>
-    </section>
-  );
-};
+      <nav aria-label="Contents" className="lg:col-span-4 border-t border-navy-900">
+        {contents.map((c) => (
+          <a key={c.n} href={c.href} className="group flex items-baseline justify-between py-4 border-b border-navy-200">
+            <span className="font-playfair text-2xl text-navy-900 group-hover:italic group-hover:text-vintage-600">{c.label}</span>
+            <span className="text-xs tracking-widest text-navy-500">{c.n}</span>
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+);
 
 export default Hero;

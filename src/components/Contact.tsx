@@ -6,8 +6,8 @@ import {
   Send, 
   MapPin, 
   Phone,
-  ExternalLink 
 } from 'lucide-react';
+import SectionLabel from './SectionLabel';
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -88,7 +88,7 @@ const Contact: React.FC = () => {
       icon: <Phone size={20} />,
       label: "Phone",
       value: "+251 904660026",
-      href: "tel:+251xxxxxxxxx"
+      href: "tel:+251904660026"
     },
     {
       icon: <MapPin size={20} />,
@@ -102,20 +102,14 @@ const Contact: React.FC = () => {
     {
       icon: <Linkedin size={20} />,
       label: "LinkedIn",
-      href: "#https://www.linkedin.com/in/dagmawit-moges-ali-8b355b291/",
+      href: "https://www.linkedin.com/in/dagmawit-moges-ali-8b355b291/",
       color: "hover:text-blue-600"
     },
     {
       icon: <Github size={20} />,
       label: "GitHub",
-      href: "#",
+      href: "https://github.com/dagmawitmoges",
       color: "hover:text-gray-800"
-    },
-    {
-      icon: <ExternalLink size={20} />,
-      label: "Fiverr",
-      href: "#",
-      color: "hover:text-green-600"
     }
   ];
 
@@ -130,16 +124,9 @@ const Contact: React.FC = () => {
   ];
 
   return (
-    <section id="contact" className="py-20 bg-cream-50">
+    <section id="contact" className="py-24 bg-cream-50 text-navy-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="font-playfair text-4xl md:text-5xl font-bold text-navy-900 mb-6">
-            Let's Work Together
-          </h2>
-          <p className="text-lg text-navy-600 max-w-2xl mx-auto">
-            Ready to turn your vision into reality? Let's discuss how we can create something exceptional together.
-          </p>
-        </div>
+        <SectionLabel number="05" title="Let's Work Together" />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           {/* Contact Information */}
@@ -151,7 +138,7 @@ const Contact: React.FC = () => {
               <div className="space-y-4">
                 {contactInfo.map((info, index) => (
                   <div key={index} className="flex items-center gap-4">
-                    <div className="bg-vintage-100 p-3 rounded-lg text-vintage-600">
+                    <div className="p-3 border border-navy-200 text-vintage-600">
                       {info.icon}
                     </div>
                     <div>
@@ -179,7 +166,7 @@ const Contact: React.FC = () => {
                   <a
                     key={index}
                     href={social.href}
-                    className={`bg-white p-3 rounded-lg text-navy-600 ${social.color} transition-all duration-200 hover:shadow-md`}
+                    className={`p-3 border border-navy-200 text-navy-600 ${social.color} transition-all duration-200`}
                     aria-label={social.label}
                   >
                     {social.icon}
@@ -188,26 +175,11 @@ const Contact: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-navy-900 p-6 rounded-lg text-white">
-              <h4 className="font-playfair text-xl font-bold mb-3">
-                Work With Me
-              </h4>
-              <p className="text-cream-200 text-sm mb-4">
-                Available for freelance projects and consulting opportunities.
-              </p>
-              <a
-                href="#"
-                className="inline-flex items-center gap-2 bg-vintage-600 text-white px-4 py-2 rounded-sm text-sm font-medium hover:bg-vintage-700 transition-colors duration-200"
-              >
-                View Fiverr Profile
-                <ExternalLink size={14} />
-              </a>
-            </div>
           </div>
 
           {/* Contact Form */}
           <div className="lg:col-span-2">
-            <form onSubmit={handleSubmit} className="bg-white p-8 rounded-lg shadow-sm">
+            <form onSubmit={handleSubmit} className="bg-white p-8 border-t border-navy-900">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-navy-700 mb-2">
@@ -220,7 +192,7 @@ const Contact: React.FC = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 border border-cream-300 rounded-lg focus:ring-2 focus:ring-vintage-200 focus:border-vintage-400 transition-colors duration-200"
+                    className="w-full px-4 py-3 border border-navy-200 focus:ring-2 focus:ring-vintage-200 focus:border-vintage-400 transition-colors duration-200"
                     placeholder="Enter your full name"
                   />
                 </div>
@@ -235,7 +207,7 @@ const Contact: React.FC = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 border border-cream-300 rounded-lg focus:ring-2 focus:ring-vintage-200 focus:border-vintage-400 transition-colors duration-200"
+                    className="w-full px-4 py-3 border border-navy-200 focus:ring-2 focus:ring-vintage-200 focus:border-vintage-400 transition-colors duration-200"
                     placeholder="your.email@example.com"
                   />
                 </div>
@@ -250,7 +222,7 @@ const Contact: React.FC = () => {
                   name="subject"
                   value={formData.subject}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-cream-300 rounded-lg focus:ring-2 focus:ring-vintage-200 focus:border-vintage-400 transition-colors duration-200"
+                  className="w-full px-4 py-3 border border-navy-200 focus:ring-2 focus:ring-vintage-200 focus:border-vintage-400 transition-colors duration-200"
                 >
                   <option value="">Select a project type</option>
                   {projectTypes.map((type, index) => (
@@ -272,14 +244,14 @@ const Contact: React.FC = () => {
                   onChange={handleChange}
                   required
                   rows={6}
-                  className="w-full px-4 py-3 border border-cream-300 rounded-lg focus:ring-2 focus:ring-vintage-200 focus:border-vintage-400 transition-colors duration-200"
+                  className="w-full px-4 py-3 border border-navy-200 focus:ring-2 focus:ring-vintage-200 focus:border-vintage-400 transition-colors duration-200"
                   placeholder="Tell me about your project, timeline, budget, and any specific requirements..."
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full bg-navy-900 text-white py-4 rounded-lg font-medium hover:bg-vintage-700 transition-all duration-300 flex items-center justify-center gap-2 group"
+                className="w-full bg-navy-900 text-white py-4 font-medium hover:bg-vintage-700 transition-all duration-300 flex items-center justify-center gap-2 group"
               >
                 {status === 'sending' ? (
                   <>
