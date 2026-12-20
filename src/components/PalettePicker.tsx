@@ -42,7 +42,7 @@ const PalettePicker: React.FC = () => {
               <X size={16} />
             </button>
           </div>
-          <ul className="space-y-1.5">
+          <ul className="-mr-2 max-h-[min(60vh,32rem)] space-y-1.5 overflow-y-auto pr-2">
             {palettes.map((p) => (
               <li key={p.id}>
                 <button
