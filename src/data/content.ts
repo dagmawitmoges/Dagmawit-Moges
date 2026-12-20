@@ -6,6 +6,8 @@ import communityUi from '../assets/image4.jpg';
 import communityCard from '../assets/image3.jpg';
 import bitsCommunity from '../assets/image.png';
 import grabbitApp from '../assets/image5.jpg';
+import michuShot from '../assets/michu.jpg';
+import addisToursShot from '../assets/addis-tours.jpg';
 
 export const about = {
   tagline: 'Creative Thinker. Problem Solver. Project Builder.',
@@ -142,6 +144,27 @@ export type Project = {
 // Leave codeUrl / liveUrl out to hide that button.
 export const projects: Project[] = [
   {
+    id: 'michu',
+    title: 'Michu — Places to Stay in Ethiopia',
+    category: 'Full-Stack',
+    status: 'New',
+    description:
+      'A stay finder for Ethiopia built on real OpenStreetMap data: 2,592 hotels, apartments and guest houses across 118 towns, with Amharic names and owner listings.',
+    tags: ['Node.js', 'JavaScript', 'OpenStreetMap', 'Amharic'],
+    image: michuShot,
+    codeUrl: 'https://github.com/dagmawitmoges/michu-api',
+  },
+  {
+    id: 'transport',
+    title: 'Transport Management System',
+    category: 'Full-Stack',
+    status: 'Web App',
+    description:
+      'Vehicle request and dispatch platform with separate dashboards for staff, dispatchers, drivers, supervisors and admins, plus trip reports and Excel export.',
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Google OAuth', 'Recharts'],
+    codeUrl: 'https://github.com/dagmawitmoges/transport-unit-',
+  },
+  {
     id: 'my-consulting',
     title: 'MY Consulting Website',
     category: 'Full-Stack',
@@ -153,13 +176,43 @@ export const projects: Project[] = [
     liveUrl: 'https://my-consulting-portfolio.vercel.app/',
   },
   {
+    id: 'addis-tours',
+    title: 'Addis Tours — City Guide Website',
+    category: 'Full-Stack',
+    status: 'Website',
+    description:
+      'Responsive tour-guide site for a local Addis Ababa guide: city tours, food and coffee, culture and day trips, with scroll animations and video reels.',
+    tags: ['React', 'Vite', 'CSS', 'Responsive'],
+    image: addisToursShot,
+    codeUrl: 'https://github.com/dagmawitmoges/Addis-Tour-Guide',
+  },
+  {
+    id: 'gopay',
+    title: 'GoPay — Payments Landing Page',
+    category: 'UI/UX',
+    status: 'Landing Page',
+    description:
+      'Marketing site for a digital payments app: features, how it works, API showcase and customer carousel, with smooth motion between sections.',
+    tags: ['React', 'TypeScript', 'Framer Motion'],
+    codeUrl: 'https://github.com/dagmawitmoges/gopay',
+  },
+  {
+    id: 'cinema',
+    title: 'Cinema Seat Reservation',
+    category: 'Full-Stack',
+    status: 'Practice Build',
+    description: 'Movie picker and interactive seat map: choose a film, select seats and see the total update live.',
+    tags: ['React', 'TypeScript'],
+    codeUrl: 'https://github.com/dagmawitmoges/cinema-reservation-react-app',
+  },
+  {
     id: 'grabbit',
     title: 'GRABBIT — Surplus Food App',
     category: 'Full-Stack',
     status: 'Mobile App',
     description:
-      'A food-rescue marketplace where nearby cafés and bakeries sell surplus food as discounted "Magic Bags" — with customer, vendor, and admin apps.',
-    tags: ['Mobile', 'Vendor App', 'Admin Dashboard'],
+      'A food-rescue marketplace where nearby cafés and bakeries sell surplus food as discounted "Magic Bags": Flutter customer and vendor apps, and a React + Supabase admin dashboard.',
+    tags: ['Flutter', 'Riverpod', 'React', 'Supabase'],
     image: grabbitApp,
     imageFit: 'contain',
     codeUrl: 'https://github.com/dagmawitmoges/GRABBIT',

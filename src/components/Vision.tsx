@@ -6,7 +6,7 @@ const Vision: React.FC = () => (
   <section id="vision" className="bg-flame py-16 text-cocoa md:py-24">
     <div className="mx-auto max-w-6xl px-5 sm:px-8">
       <Reveal>
-        <h2 className="display text-6xl text-cream md:text-8xl">my vision</h2>
+        <h2 className="display text-6xl text-onflame md:text-8xl">my vision</h2>
         <p className="mt-4 max-w-lg font-semibold text-cocoa/80">
           Thoughts on the future of technology, design, and meaningful innovation
         </p>
@@ -34,7 +34,7 @@ const Vision: React.FC = () => (
             </div>
             <h3 className="mt-4 text-2xl font-extrabold leading-tight">{p.title}</h3>
             <p className="mt-3 text-sm leading-relaxed text-cocoa/80">{p.excerpt}</p>
-            <p className="mt-auto pt-5 text-sm font-bold italic text-flame">full article coming soon</p>
+            <p className="mt-auto pt-5 text-sm font-bold italic text-ink">full article coming soon</p>
           </Reveal>
         ))}
       </div>

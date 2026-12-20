@@ -3,6 +3,19 @@
 @tailwind utilities;
 
 @layer base {
+  /* Cocoa & Flame (default). Other palettes: src/data/palettes.ts */
+  :root {
+    --cocoa: 58 28 19;
+    --cocoa-light: 74 37 25;
+    --cocoa-dark: 42 18 11;
+    --flame: 255 91 20;
+    --flame-dark: 224 74 8;
+    --butter: 247 235 166;
+    --butter-light: 251 244 207;
+    --cream: 255 247 220;
+    --ink: 217 72 15;
+    --onflame: 255 247 220;
+  }
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 4.5rem;
@@ -11,7 +24,7 @@
     @apply bg-cocoa font-sans text-cream antialiased;
   }
   ::selection {
-    @apply bg-flame text-cream;
+    @apply bg-flame text-onflame;
   }
 }
 
@@ -26,7 +39,7 @@
       transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-flame/50;
   }
   .btn-flame {
-    @apply btn bg-flame text-cream hover:bg-flame-dark hover:shadow-lg hover:shadow-flame/30;
+    @apply btn bg-flame text-onflame hover:bg-flame-dark hover:shadow-lg hover:shadow-flame/30;
   }
   .btn-cocoa {
     @apply btn bg-cocoa text-butter hover:bg-cocoa-dark;
@@ -50,7 +63,7 @@
     bottom: -14px;
     border-width: 14px 12px 0 12px;
     border-style: solid;
-    border-color: #f7eba6 transparent transparent transparent;
+    border-color: rgb(var(--butter)) transparent transparent transparent;
   }
 
   /* Form fields */

@@ -40,7 +40,8 @@ npm run dev
 |---|---|
 | Email, phone, LinkedIn, GitHub, Fiverr, photo | `src/data/profile.ts` |
 | All text: about, skills, experience, projects, vision posts | `src/data/content.ts` |
-| Colors and fonts | `tailwind.config.js` |
+| Colour combinations (8 palettes) and which one visitors see (`DEFAULT_PALETTE`) | `src/data/palettes.ts` |
+| Fonts | `tailwind.config.js` |
 | Page title and link preview text | `index.html` |
 
 ## Optional settings
@@ -48,5 +49,6 @@ npm run dev
 | Variable | What it does |
 |---|---|
 | `VITE_CONTACT_ENDPOINT` | Form endpoint (for example from Formspree) so the contact form sends messages straight to your inbox. Without it, the form opens the visitor's email app. |
+| `VITE_THEME_PICKER` | Set to `true` to show the colour picker button in a production build. It always shows in `npm run dev`. |
 
 Set them in Vercel under **Settings → Environment Variables**, or as build args in `docker-compose.yml`.

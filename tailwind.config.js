@@ -1,3 +1,5 @@
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
@@ -8,10 +10,14 @@ export default {
         script: ['"Mrs Saint Delafield"', 'cursive'],
       },
       colors: {
-        cocoa: { DEFAULT: '#3a1c13', light: '#4a2519', dark: '#2a120b' },
-        flame: { DEFAULT: '#ff5b14', dark: '#e04a08' },
-        butter: { DEFAULT: '#f7eba6', light: '#fbf4cf' },
-        cream: '#fff7dc',
+        // Every colour is a CSS variable, so the palette can be switched at runtime.
+        // Defaults live in src/index.css; the other palettes in src/data/palettes.ts.
+        cocoa: { DEFAULT: v('cocoa'), light: v('cocoa-light'), dark: v('cocoa-dark') },
+        flame: { DEFAULT: v('flame'), dark: v('flame-dark') },
+        butter: { DEFAULT: v('butter'), light: v('butter-light') },
+        cream: v('cream'),
+        ink: v('ink'), // accent colour that stays readable on butter / cream
+        onflame: v('onflame'), // text placed on top of the accent colour
       },
       keyframes: {
         fadeIn: {

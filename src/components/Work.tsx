@@ -20,13 +20,13 @@ const Card: React.FC<{ p: Project }> = ({ p }) => (
         />
       ) : (
         <div className="grid h-full w-full place-items-center bg-flame">
-          <span className="display text-7xl text-cream">{p.title.charAt(0).toLowerCase()}</span>
+          <span className="display text-7xl text-onflame">{p.title.charAt(0).toLowerCase()}</span>
         </div>
       )}
       {p.status && <span className="pill absolute left-3 top-3 bg-cocoa text-butter">{p.status}</span>}
     </div>
     <div className="flex flex-1 flex-col p-6">
-      <p className="text-xs font-bold uppercase tracking-[0.15em] text-flame">{p.category}</p>
+      <p className="text-xs font-bold uppercase tracking-[0.15em] text-ink">{p.category}</p>
       <h3 className="mt-1 text-xl font-extrabold leading-snug">{p.title}</h3>
       <p className="mt-2 text-sm leading-relaxed text-cocoa/80">{p.description}</p>
       <div className="mt-4 flex flex-wrap gap-1.5">
@@ -39,12 +39,12 @@ const Card: React.FC<{ p: Project }> = ({ p }) => (
       {(p.codeUrl || p.liveUrl) && (
         <div className="mt-auto flex gap-5 pt-5 text-sm font-bold">
           {p.codeUrl && (
-            <a href={p.codeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-flame">
+            <a href={p.codeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-ink">
               <Github size={16} /> code
             </a>
           )}
           {p.liveUrl && (
-            <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-flame">
+            <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-ink">
               <ExternalLink size={16} /> {(p.liveLabel ?? 'Live Demo').toLowerCase()}
             </a>
           )}
@@ -76,7 +76,7 @@ const Work: React.FC = () => {
                 onClick={() => setActive(t)}
                 aria-pressed={active === t}
                 className={`rounded-full px-5 py-2 text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-flame/50 ${
-                  active === t ? 'bg-flame text-cream' : 'bg-cream/10 text-cream hover:bg-cream/20'
+                  active === t ? 'bg-flame text-onflame' : 'bg-cream/10 text-cream hover:bg-cream/20'
                 }`}
               >
                 {t.toLowerCase()}

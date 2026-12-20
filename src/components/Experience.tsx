@@ -7,14 +7,14 @@ const Experience: React.FC = () => (
     <div className="mx-auto max-w-6xl px-5 sm:px-8">
       <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-4">
         <h2 className="display text-6xl md:text-8xl">experience</h2>
-        <p className="font-script text-5xl text-flame md:text-6xl">where I've built & led</p>
+        <p className="font-script text-5xl text-ink md:text-6xl">where I've built & led</p>
       </Reveal>
 
       <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
         <ol className="divide-y-2 divide-cocoa/10 border-y-2 border-cocoa/10">
           {jobs.map((job, i) => (
             <Reveal as="li" key={job.role} delay={i * 50} className="grid gap-3 py-7 sm:grid-cols-[9rem_1fr]">
-              <span className="pill h-fit w-fit bg-flame text-cream">{job.period}</span>
+              <span className="pill h-fit w-fit bg-flame text-onflame">{job.period}</span>
               <div>
                 <h3 className="text-xl font-extrabold leading-snug">{job.role}</h3>
                 <p className="mb-3 font-semibold italic text-cocoa/70">{job.org}</p>
@@ -34,7 +34,7 @@ const Experience: React.FC = () => (
         <Reveal className="h-fit rounded-[2rem] bg-cocoa p-8 text-cream lg:sticky lg:top-24">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-butter/70">education · {education.date}</p>
           <h3 className="mt-3 text-3xl font-black leading-tight text-butter">{education.degree}</h3>
-          <p className="mt-1 font-semibold italic text-flame">{education.school}</p>
+          <p className="mt-1 font-semibold italic text-ink">{education.school}</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {education.courses.map((c) => (
               <span key={c} className="pill bg-cream/10 text-cream">

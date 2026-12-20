@@ -74,7 +74,7 @@ const Intro: React.FC = () => (
           {profile.photo ? (
             <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover" />
           ) : (
-            <div className="relative grid h-full w-full place-items-center bg-[radial-gradient(circle_at_30%_20%,#ff5b14_0%,transparent_55%),radial-gradient(circle_at_80%_90%,#f7eba6_0%,transparent_45%)]">
+            <div className="relative grid h-full w-full place-items-center bg-[radial-gradient(circle_at_30%_20%,rgb(var(--flame))_0%,transparent_55%),radial-gradient(circle_at_80%_90%,rgb(var(--butter))_0%,transparent_45%)]">
               <span className="display text-[9rem] text-cream">dm</span>
               <span className="absolute bottom-6 text-xs font-bold uppercase tracking-[0.25em] text-cream/80">
                 your photo here

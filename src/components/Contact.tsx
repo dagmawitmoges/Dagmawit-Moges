@@ -59,7 +59,7 @@ const Contact: React.FC = () => {
           <h2 className="display text-6xl md:text-8xl">
             let's work
             <br />
-            <span className="text-flame">together</span>
+            <span className="text-ink">together</span>
           </h2>
           <p className="mt-6 max-w-md text-cocoa/80">
             Ready to turn your vision into reality? Let's discuss how we can create something exceptional together.
@@ -72,7 +72,7 @@ const Contact: React.FC = () => {
                   <Icon size={18} />
                 </span>
                 {href ? (
-                  <a href={href} className="break-all font-bold hover:text-flame">
+                  <a href={href} className="break-all font-bold hover:text-ink">
                     {value}
                   </a>
                 ) : (

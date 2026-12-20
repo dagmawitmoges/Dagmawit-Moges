@@ -9,6 +9,8 @@ import Work from './components/Work';
 import Vision from './components/Vision';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import PalettePicker from './components/PalettePicker';
+import { SHOW_PALETTE_PICKER } from './data/palettes';
 
 function App() {
   return (
@@ -26,6 +28,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
+      {SHOW_PALETTE_PICKER && <PalettePicker />}
     </div>
   );
 }
