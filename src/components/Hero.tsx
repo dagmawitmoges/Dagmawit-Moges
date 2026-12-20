@@ -29,7 +29,7 @@ const Hero: React.FC = () => {
 
           <div className="mt-6 flex h-9 items-center justify-center gap-3 text-xl text-slate-300 md:text-2xl lg:justify-start">
             <span className="text-slate-500">I'm a</span>
-            <span key={i} className="animate-word inline-block font-display font-semibold text-cyan-300">
+            <span key={i} className="animate-word inline-block font-display font-semibold text-accent-300">
               {roles[i]}
             </span>
           </div>
@@ -70,12 +70,12 @@ const Hero: React.FC = () => {
 
         {/* Avatar with spinning gradient ring */}
         <div className="relative mx-auto hidden aspect-square w-full max-w-sm sm:block">
-          <div className="absolute inset-0 animate-spin-slow rounded-full bg-[conic-gradient(from_0deg,#8b5cf6,#22d3ee,#d946ef,#8b5cf6)] opacity-80 blur-sm" />
+          <div className="absolute inset-0 animate-spin-slow rounded-full hero-ring opacity-80 blur-sm" />
           <div className="absolute inset-[6px] overflow-hidden rounded-full bg-ink-900">
             {profile.photo ? (
               <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover" />
             ) : (
-              <div className="grid h-full w-full place-items-center bg-[radial-gradient(circle_at_30%_20%,rgba(139,92,246,.35),transparent_60%),radial-gradient(circle_at_70%_80%,rgba(34,211,238,.25),transparent_60%)]">
+              <div className="grid h-full w-full place-items-center hero-glow">
                 <span className="font-display text-8xl font-bold text-gradient">DM</span>
               </div>
             )}

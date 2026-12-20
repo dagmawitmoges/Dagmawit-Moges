@@ -22,7 +22,7 @@ const Footer: React.FC = () => {
 
   return (
     <footer className="relative mt-10 border-t border-white/10 bg-ink-950/80">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-500 to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-500 to-transparent" />
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
@@ -41,7 +41,7 @@ const Footer: React.FC = () => {
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-all hover:-translate-y-0.5 hover:bg-gradient-to-br hover:from-violet-600 hover:to-cyan-500 hover:text-white"
+                  className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-all hover:-translate-y-0.5 hover:bg-gradient-to-br hover:from-brand-600 hover:to-accent-500 hover:text-white"
                 >
                   <Icon size={18} />
                 </a>
@@ -54,7 +54,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-2">
               {links.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="text-slate-400 transition-colors hover:text-cyan-300">
+                  <a href={l.href} className="text-slate-400 transition-colors hover:text-accent-300">
                     {l.label}
                   </a>
                 </li>
@@ -75,7 +75,7 @@ const Footer: React.FC = () => {
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-slate-500 md:flex-row">
           <p>© {new Date().getFullYear()} Dagmawit Moges. All rights reserved.</p>
           <p className="flex items-center gap-1.5">
-            Made with <Heart size={15} className="fill-fuchsia-500 text-fuchsia-500" /> in Addis Ababa
+            Made with <Heart size={15} className="fill-pop-500 text-pop-500" /> in Addis Ababa
           </p>
           <a href="#top" className="inline-flex items-center gap-1.5 transition-colors hover:text-white">
             Back to top <ArrowUp size={15} />

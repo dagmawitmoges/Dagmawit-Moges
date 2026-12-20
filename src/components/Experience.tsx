@@ -74,18 +74,18 @@ const Experience: React.FC = () => (
         <ol className="relative ml-3 border-l border-white/10">
           {jobs.map((job, idx) => (
             <Reveal as="li" key={job.role} delay={idx * 60} className="relative mb-8 pl-8 last:mb-0">
-              <span className="absolute -left-[9px] top-6 h-4 w-4 rounded-full bg-gradient-to-br from-violet-500 to-cyan-400 ring-4 ring-ink-950" />
+              <span className="absolute -left-[9px] top-6 h-4 w-4 rounded-full bg-gradient-to-br from-brand-500 to-accent-400 ring-4 ring-ink-950" />
               <div className="glow-card p-6">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <span className="chip border-cyan-300/30 text-cyan-300">{job.period}</span>
+                  <span className="chip border-accent-300/30 text-accent-300">{job.period}</span>
                   <Briefcase size={16} className="text-slate-500" />
                 </div>
                 <h3 className="text-lg font-semibold">{job.role}</h3>
-                <p className="mb-3 text-sm text-violet-300">{job.org}</p>
+                <p className="mb-3 text-sm text-brand-300">{job.org}</p>
                 <ul className="space-y-1.5 text-sm text-slate-400">
                   {job.points.map((p) => (
                     <li key={p} className="flex gap-2">
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-cyan-300" />
+                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent-300" />
                       {p}
                     </li>
                   ))}
@@ -98,12 +98,12 @@ const Experience: React.FC = () => (
         {/* Education + leadership */}
         <div className="space-y-5 lg:sticky lg:top-28 lg:self-start">
           <Reveal className="glow-card p-6">
-            <div className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 text-white">
+            <div className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-brand-600 to-accent-500 text-white">
               <GraduationCap size={20} />
             </div>
             <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">Education · 01/2026</p>
             <h3 className="mt-1 text-lg font-semibold">BSc in Software Engineering</h3>
-            <p className="text-sm text-violet-300">BITS Business and Technology College</p>
+            <p className="text-sm text-brand-300">BITS Business and Technology College</p>
             <div className="mt-4 flex flex-wrap gap-2">
               {['Software Architecture', 'MIS', 'Product Management', 'HCI', 'AI for Creativity', 'Data Analytics', 'Networking'].map(
                 (c) => (
@@ -117,7 +117,7 @@ const Experience: React.FC = () => (
 
           {leadership.map((l, idx) => (
             <Reveal key={l.title} delay={idx * 80} className="glow-card flex items-start gap-4 p-6">
-              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/5 text-cyan-300 ring-1 ring-white/10">
+              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/5 text-accent-300 ring-1 ring-white/10">
                 <Award size={20} />
               </div>
               <div>

@@ -112,7 +112,7 @@ type Tab = (typeof tabs)[number];
 
 const Placeholder: React.FC<{ title: string }> = ({ title }) => (
   <div className="relative grid h-full w-full place-items-center overflow-hidden bg-ink-800">
-    <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(139,92,246,.45),transparent_55%),radial-gradient(circle_at_80%_80%,rgba(34,211,238,.35),transparent_55%)]" />
+    <div className="absolute inset-0 placeholder-glow" />
     <div className="relative flex flex-col items-center gap-2 text-white/90">
       <Layers size={34} />
       <span className="font-display text-4xl font-bold">{title.charAt(0)}</span>
@@ -139,7 +139,7 @@ const ProjectCard: React.FC<{ p: Project }> = ({ p }) => (
       <div className="absolute left-4 top-4 flex gap-2">
         <span className="chip border-white/20 bg-ink-950/60 text-white backdrop-blur">{p.category}</span>
         {p.status && (
-          <span className="chip border-transparent bg-gradient-to-r from-violet-600 to-cyan-500 text-white">{p.status}</span>
+          <span className="chip border-transparent bg-gradient-to-r from-brand-600 to-accent-500 text-white">{p.status}</span>
         )}
       </div>
     </div>
@@ -162,7 +162,7 @@ const ProjectCard: React.FC<{ p: Project }> = ({ p }) => (
               href={p.codeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 transition-colors hover:text-cyan-300"
+              className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 transition-colors hover:text-accent-300"
             >
               <Github size={16} /> Code
             </a>
@@ -172,7 +172,7 @@ const ProjectCard: React.FC<{ p: Project }> = ({ p }) => (
               href={p.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 transition-colors hover:text-cyan-300"
+              className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 transition-colors hover:text-accent-300"
             >
               <ExternalLink size={16} /> {p.liveLabel ?? 'Live Demo'}
             </a>
@@ -203,9 +203,9 @@ const Projects: React.FC = () => {
                 key={t}
                 onClick={() => setActive(t)}
                 aria-pressed={active === t}
-                className={`rounded-full px-5 py-2 text-sm font-medium transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${
+                className={`rounded-full px-5 py-2 text-sm font-medium transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-300 ${
                   active === t
-                    ? 'bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-lg shadow-violet-600/30'
+                    ? 'bg-gradient-to-r from-brand-600 to-accent-500 text-white shadow-lg shadow-brand-600/30'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >

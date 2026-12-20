@@ -1,69 +1,55 @@
-# React + TypeScript + Vite
+# Dagmawit Moges — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio site built with React, TypeScript, Vite and Tailwind CSS.
+Live at **https://dagmawit.pro.et** (deployed on Vercel from the `main` branch).
 
-Currently, two official plugins are available:
+## Run it locally with Docker
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+You only need [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed.
 
-## Expanding the ESLint configuration
+**Development mode (live reload)**: edit a file and the browser updates by itself.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+docker compose up dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open http://localhost:5173. The first start takes a minute while it installs packages.
+The color theme button (bottom-right) is visible in this mode.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+**Production mode**: the same optimized files Vercel serves, behind nginx.
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+docker compose up --build web
 ```
+
+Open http://localhost:8080.
+
+Stop either one with `Ctrl+C`, or run `docker compose down`.
+
+## Run it without Docker
+
+Requires Node.js 20+.
+
+```bash
+npm install
+npm run dev
+```
+
+## Where to change things
+
+| What | File |
+|---|---|
+| Email, phone, LinkedIn, GitHub, Fiverr, photo | `src/data/profile.ts` |
+| Site colors (pick a theme, or add your own) | `src/data/themes.ts`, set `DEFAULT_THEME` |
+| Projects | `src/components/Projects.tsx` |
+| Experience timeline | `src/components/Experience.tsx` |
+| Page title and link preview text | `index.html` |
+
+## Optional settings
+
+| Variable | What it does |
+|---|---|
+| `VITE_CONTACT_ENDPOINT` | Form endpoint (for example from Formspree) so the contact form sends messages straight to your inbox. Without it, the form opens the visitor's email app. |
+| `VITE_THEME_PICKER` | Set to `true` to show the color theme button in a production build. |
+
+Set them in Vercel under **Settings → Environment Variables**, or as build args in `docker-compose.yml`.

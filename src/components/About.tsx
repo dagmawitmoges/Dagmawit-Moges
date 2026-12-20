@@ -54,7 +54,7 @@ const About: React.FC = () => (
         </Reveal>
 
         <Reveal delay={100} className="glow-card flex flex-col justify-between p-6 md:col-span-2">
-          <MapPin className="text-cyan-300" size={26} />
+          <MapPin className="text-accent-300" size={26} />
           <div className="mt-6">
             <p className="text-sm text-slate-400">Based in</p>
             <p className="font-display text-2xl font-semibold text-white">Addis Ababa, Ethiopia</p>
@@ -62,7 +62,7 @@ const About: React.FC = () => (
         </Reveal>
 
         <Reveal delay={200} className="glow-card flex flex-col justify-between p-6 md:col-span-2">
-          <Languages className="text-violet-300" size={26} />
+          <Languages className="text-brand-300" size={26} />
           <div className="mt-6 space-y-1">
             <p className="text-sm text-slate-400">Languages</p>
             <p className="text-white">
@@ -79,7 +79,7 @@ const About: React.FC = () => (
         {highlights.map(({ icon: Icon, title, description }, idx) => (
           <Reveal key={title} delay={idx * 80} className="glow-card group p-6 md:col-span-3 lg:col-span-3 xl:col-span-3">
             <div className="flex items-start gap-4">
-              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-600/30 to-cyan-500/30 text-white ring-1 ring-white/10 transition-transform duration-300 group-hover:scale-110">
+              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-600/30 to-accent-500/30 text-white ring-1 ring-white/10 transition-transform duration-300 group-hover:scale-110">
                 <Icon size={22} />
               </div>
               <div>

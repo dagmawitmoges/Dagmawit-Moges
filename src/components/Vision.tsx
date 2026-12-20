@@ -48,9 +48,9 @@ const Vision: React.FC = () => (
       />
 
       <Reveal className="relative mb-10 overflow-hidden rounded-3xl p-[1px]">
-        <div className="absolute inset-0 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-400 opacity-70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-600 via-pop-500 to-accent-400 opacity-70" />
         <div className="relative rounded-3xl bg-ink-900/95 p-8 md:p-12">
-          <Quote size={40} className="mb-4 text-violet-400" />
+          <Quote size={40} className="mb-4 text-brand-400" />
           <blockquote className="font-display text-2xl font-semibold leading-snug text-white md:text-4xl">
             "Every problem is a business idea. <span className="text-gradient">Let's solve them beautifully.</span>"
           </blockquote>
@@ -66,7 +66,7 @@ const Vision: React.FC = () => (
         {posts.map((post, idx) => (
           <Reveal key={post.title} delay={(idx % 2) * 80} className="glow-card flex flex-col p-7">
             <div className="mb-4 flex flex-wrap items-center gap-3 text-xs text-slate-500">
-              <span className="chip border-violet-400/30 bg-violet-500/10 text-violet-300">{post.category}</span>
+              <span className="chip border-brand-400/30 bg-brand-500/10 text-brand-300">{post.category}</span>
               <span className="inline-flex items-center gap-1">
                 <Calendar size={13} /> {post.date}
               </span>
@@ -77,7 +77,7 @@ const Vision: React.FC = () => (
             <h3 className="mb-3 text-xl font-semibold">{post.title}</h3>
             <p className="mb-6 leading-relaxed text-slate-400">{post.excerpt}</p>
             <span className="mt-auto inline-flex w-fit items-center gap-2 text-sm font-medium text-slate-500">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-300" />
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-300" />
               Full article coming soon
             </span>
           </Reveal>

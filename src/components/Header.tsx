@@ -47,7 +47,7 @@ const Header: React.FC = () => {
         }`}
       >
         <a href="#top" className="flex items-center gap-2 font-display text-lg font-bold text-white">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 text-sm">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-600 to-accent-500 text-sm">
             DM
           </span>
           <span className="hidden sm:inline">Dagmawit Moges</span>

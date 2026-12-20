@@ -81,13 +81,13 @@ const Contact: React.FC = () => {
               <h3 className="text-xl font-semibold">Get in Touch</h3>
               {contactInfo.map(({ icon: Icon, label, value, href }) => (
                 <div key={label} className="flex items-center gap-4">
-                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-600/30 to-cyan-500/30 text-cyan-200 ring-1 ring-white/10">
+                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-600/30 to-accent-500/30 text-accent-200 ring-1 ring-white/10">
                     <Icon size={18} />
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs uppercase tracking-wider text-slate-500">{label}</p>
                     {href ? (
-                      <a href={href} className="break-all text-white transition-colors hover:text-cyan-300">
+                      <a href={href} className="break-all text-white transition-colors hover:text-accent-300">
                         {value}
                       </a>
                     ) : (
@@ -108,7 +108,7 @@ const Contact: React.FC = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={label}
-                        className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-all hover:-translate-y-0.5 hover:border-cyan-300/50 hover:text-white"
+                        className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-all hover:-translate-y-0.5 hover:border-accent-300/50 hover:text-white"
                       >
                         <Icon size={18} />
                       </a>
@@ -118,7 +118,7 @@ const Contact: React.FC = () => {
               )}
             </div>
 
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-violet-600 to-cyan-500 p-7 text-white">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-600 to-accent-500 p-7 text-white">
               <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/20 blur-2xl" />
               <h4 className="relative text-xl font-semibold">Work With Me</h4>
               <p className="relative mt-2 text-sm text-white/85">
@@ -129,7 +129,7 @@ const Contact: React.FC = () => {
                   href={profile.fiverr}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative mt-5 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-violet-700 transition hover:-translate-y-0.5"
+                  className="relative mt-5 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-brand-700 transition hover:-translate-y-0.5"
                 >
                   View Fiverr Profile <ExternalLink size={14} />
                 </a>
@@ -167,7 +167,7 @@ const Contact: React.FC = () => {
                   name="subject"
                   value={form.subject}
                   onChange={onChange}
-                  className="w-full rounded-xl border border-white/10 bg-ink-900/70 px-4 py-3.5 text-white outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-500/20"
+                  className="w-full rounded-xl border border-white/10 bg-ink-900/70 px-4 py-3.5 text-white outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-500/20"
                 >
                   <option value="">Select a project type</option>
                   {projectTypes.map((t) => (

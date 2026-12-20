@@ -1,3 +1,7 @@
+// brand / accent / pop colors come from CSS variables, so the theme can be switched at runtime (see src/data/themes.ts).
+const family = (name) =>
+  Object.fromEntries([200, 300, 400, 500, 600, 700].map((s) => [s, `rgb(var(--${name}-${s}) / <alpha-value>)`]));
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
@@ -8,6 +12,9 @@ export default {
         display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
       },
       colors: {
+        brand: family('brand'),
+        accent: family('accent'),
+        pop: family('pop'),
         // Dark surfaces
         ink: {
           950: '#07070c',
