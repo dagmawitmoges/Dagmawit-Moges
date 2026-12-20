@@ -4,7 +4,7 @@ import myConsultingMark from '../assets/logos/my-consulting.png';
 import duoMark from '../assets/logos/duo-creations.jpg';
 import addisGuideLogo from '../assets/logos/addis-guide.png';
 import type { ComponentType } from 'react';
-import { Bus, Clapperboard, GraduationCap, LayoutDashboard, Shirt, Sparkles, Zap } from 'lucide-react';
+import { Bus, Clapperboard, LayoutDashboard, Receipt, Shirt, Sparkles, Zap } from 'lucide-react';
 import { MichuHouse } from '../components/BrandIcons';
 
 export const about = {
@@ -49,72 +49,84 @@ export const highlights = [
     by: 'My philosophy',
   },
   {
-    quote: 'Leading the Hult Prize at BITS College — helping students turn ideas into ventures with social impact.',
-    by: 'Campus Director, Hult Prize · 2025',
+    quote: 'Led the Hult Prize at BITS College, helping students turn ideas into ventures with social impact.',
+    by: 'Campus Director, Hult Prize · Nov 2024 – Nov 2025',
   },
   {
-    quote: 'Leading the Google Developer Group on Campus at BITS College, building a community of student developers.',
-    by: 'Team Lead, GDG on Campus · 2025',
+    quote: 'Led marketing for the Google Developer Group on Campus at BITS College, growing a community of student developers.',
+    by: 'Marketing Lead, GDG on Campus · Oct 2024 – Jan 2026',
   },
 ];
 
+// From LinkedIn (newest first). Leave `points` empty to show just the title.
 export const jobs = [
   {
-    role: 'Software Project Lead',
-    org: 'Duo Creations Platform',
-    period: '2025 – Present',
+    role: 'Software Engineer',
+    org: 'African Union',
+    period: 'May 2026 – Present',
     points: [
-      'Leading the design and development of a custom event and project management platform.',
-      'Coordinating between developers, designers, and content managers to ensure timely delivery.',
-      'Applying Agile practices to manage sprints, documentation, and system updates.',
+      'Building the AU Transport Management System: vehicle requests, dispatching and trip tracking for AU staff.',
+      'Separate dashboards for staff, dispatchers, drivers, supervisors and admins, with Google sign-in and role-based access.',
+      'Trip reports with charts and Excel export, built with React, TypeScript and Tailwind CSS.',
     ],
   },
   {
-    role: 'Software Developer — ERP System (Pricelist Module)',
-    org: 'BITS College Project',
-    period: '2024',
+    role: 'IT Technical Support',
+    org: 'African Union',
+    period: 'Jan 2026 – Apr 2026',
+    points: [],
+  },
+  {
+    role: 'Co-Founder & Event Manager',
+    org: 'Duo Creations',
+    period: 'Jan 2023 – Present',
     points: [
-      'Contributed to the design and implementation of a college ERP system.',
-      'Developed functional modules using React, TypeScript, and Node.js for data-driven management.',
-      'Collaborated with backend teams to optimize system performance and database integration.',
+      'Co-founded Duo Creations and organize its events, bringing ideas to life with people.',
+      'Lead the design and development of a custom event and project management platform.',
+      'Coordinate developers, designers and content managers using Agile sprints and documentation.',
     ],
   },
   {
-    role: 'Full-Stack Developer',
-    org: 'MY Engineers and Architects Consulting',
-    period: '2024',
+    role: 'Software Developer',
+    org: 'MY Consulting Architects and Engineers',
+    period: 'Mar 2025 – Jun 2025',
     points: [
       "Designed and developed the company's official website and internal digital tools.",
-      'Integrated dynamic components and backend APIs using Node.js and MySQL.',
-      'Ensured system reliability and cross-platform compatibility.',
+      'Integrated dynamic components and backend APIs, keeping the site reliable across devices.',
     ],
   },
   {
-    role: 'Teaching Assistant',
-    org: 'BITS College',
-    period: '03/2023 – 01/2024',
+    role: 'Frontend Developer',
+    org: 'Mentor Knowledge Solutions (MKS)',
+    period: 'Sep 2023 – Dec 2023',
     points: [
-      'Supported instruction in software engineering fundamentals and project-based learning.',
-      'Conducted lab sessions and coding workshops focused on problem-solving and system implementation.',
-      'Mentored students on collaborative coding, debugging, and documentation practices.',
+      'Built the Pricelist module of the company ERP system in React, making pricing easier to manage.',
+      'Worked with different teams to create a smooth experience and improve the overall system.',
     ],
   },
   {
-    role: 'Data Entry & System Support (Freelance)',
-    org: 'MKS Ethiopia',
-    period: '2023',
+    role: 'Teaching Assistant, Intro to Software Engineering',
+    org: 'BITS College: School of Systems and Technology',
+    period: 'Mar 2023 – Dec 2023',
     points: [
-      'Entered, verified, and managed internal data across multiple systems.',
-      'Supported system organization and accuracy checks for ongoing projects.',
+      'Ran hands-on coding and lab sessions, answered questions and guided students on software development principles.',
+      'Graded assignments and organized study sessions, supporting both students and instructors.',
     ],
+  },
+  {
+    role: 'Data Entry Clerk',
+    org: 'Mentor Knowledge Solutions (MKS)',
+    period: 'Mar 2023 – Apr 2023',
+    points: [],
   },
 ];
 
 export const education = {
-  degree: 'BSc in Software Engineering',
-  school: 'BITS Business and Technology College',
-  date: '01/2026',
+  degree: "Bachelor's in Computer Software Engineering",
+  school: 'BITS College: School of Systems and Technology',
+  date: 'Mar 2022 – Jan 2026',
   courses: ['Software Architecture', 'MIS', 'Product Management', 'HCI', 'AI for Creativity', 'Data Analytics', 'Networking'],
+  certifications: ['INSIDE LVMH Certificate: Creation & Branding, Operations & Supply Chain'],
 };
 
 export type Category = 'Full-Stack' | 'UI/UX' | 'Branding';
@@ -164,9 +176,9 @@ export const projects: Project[] = [
     id: 'transport',
     title: 'Transport Management System',
     category: 'Full-Stack',
-    status: 'Web App',
+    status: 'African Union',
     description:
-      'Vehicle request and dispatch platform with separate dashboards for staff, dispatchers, drivers, supervisors and admins, plus trip reports and Excel export.',
+      'Built at the African Union: vehicle request and dispatch platform with separate dashboards for staff, dispatchers, drivers, supervisors and admins, plus trip reports and Excel export.',
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Google OAuth', 'Recharts'],
     logo: { kind: 'mark', icon: Bus, name: 'Transport Unit', bg: '#eef3f8', color: '#0f2a44', iconColor: '#ffffff', iconBg: '#0f2a44' },
     codeUrl: 'https://github.com/dagmawitmoges/transport-unit-',
@@ -238,12 +250,12 @@ export const projects: Project[] = [
   },
   {
     id: 'erp',
-    title: 'College ERP System',
+    title: 'ERP Pricelist Module',
     category: 'Full-Stack',
-    status: 'BITS College',
-    description: 'Built and optimized internal management modules — including the pricelist module — for college operations.',
-    tags: ['React', 'TypeScript', 'Node.js'],
-    logo: { kind: 'mark', icon: GraduationCap, name: 'College ERP', bg: '#eef2ff', color: '#1e1b4b', iconColor: '#ffffff', iconBg: '#4338ca' },
+    status: 'MKS',
+    description: 'The Pricelist module of an ERP system at Mentor Knowledge Solutions: React interfaces that make managing prices simple.',
+    tags: ['React', 'ERP', 'Team Project'],
+    logo: { kind: 'mark', icon: Receipt, name: 'ERP Pricelist', bg: '#eef2ff', color: '#1e1b4b', iconColor: '#ffffff', iconBg: '#4338ca' },
   },
   {
     id: 'modish',

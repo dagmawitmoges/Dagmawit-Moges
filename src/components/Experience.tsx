@@ -13,12 +13,12 @@ const Experience: React.FC = () => (
       <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
         <ol className="divide-y-2 divide-cocoa/10 border-y-2 border-cocoa/10">
           {jobs.map((job, i) => (
-            <Reveal as="li" key={job.role} delay={i * 50} className="grid gap-3 py-7 sm:grid-cols-[9rem_1fr]">
-              <span className="pill h-fit w-fit bg-flame text-onflame">{job.period}</span>
+            <Reveal as="li" key={`${job.role}-${job.period}`} delay={i * 50} className="grid gap-3 py-7 sm:grid-cols-[10.5rem_1fr]">
+              <span className="pill h-fit w-fit whitespace-nowrap bg-flame text-onflame">{job.period}</span>
               <div>
                 <h3 className="text-xl font-extrabold leading-snug">{job.role}</h3>
-                <p className="mb-3 font-semibold italic text-cocoa/70">{job.org}</p>
-                <ul className="space-y-1.5 text-sm text-cocoa/80">
+                <p className="font-semibold italic text-cocoa/70">{job.org}</p>
+                <ul className="mt-3 space-y-1.5 text-sm text-cocoa/80 empty:hidden">
                   {job.points.map((p) => (
                     <li key={p} className="flex gap-2">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-flame" />
@@ -43,7 +43,13 @@ const Experience: React.FC = () => (
             ))}
           </div>
           <div className="mt-8 border-t border-cream/15 pt-6 text-sm">
-            <p className="font-bold text-butter">Languages</p>
+            <p className="font-bold text-butter">Certification</p>
+            {education.certifications.map((c) => (
+              <p key={c} className="mt-1 text-cream/80">
+                {c}
+              </p>
+            ))}
+            <p className="mt-5 font-bold text-butter">Languages</p>
             <p className="mt-1 text-cream/80">Amharic — native · English — fluent</p>
           </div>
         </Reveal>
