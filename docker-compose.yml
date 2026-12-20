@@ -1,18 +1,21 @@
 services:
   # Development server with live reload: edit a file and the browser updates.
-  #   docker compose up dev   ->  http://localhost:5173
+  #   docker compose up --build dev   ->  http://localhost:5173
   dev:
-    image: node:20-alpine
-    working_dir: /app
-    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0 --port 5173"
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
     ports:
       - "5173:5173"
     volumes:
-      - .:/app
-      - node_modules:/app/node_modules
+      # Only your source files are shared; packages stay inside the container.
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./index.html:/app/index.html
+      - ./tailwind.config.js:/app/tailwind.config.js
     environment:
-      # Needed for live reload to notice file changes on Windows and macOS
-      CHOKIDAR_USEPOLLING: "true"
+      # Makes live reload notice file changes on Windows and macOS
+      VITE_DOCKER_POLLING: "true"
 
   # Production build served by nginx, the same files Vercel would serve.
   #   docker compose up --build web   ->  http://localhost:8080
@@ -23,6 +26,3 @@ services:
         VITE_THEME_PICKER: "false"
     ports:
       - "8080:80"
-
-volumes:
-  node_modules:

@@ -10,7 +10,7 @@ You only need [Docker Desktop](https://www.docker.com/products/docker-desktop/) 
 **Development mode (live reload)**: edit a file and the browser updates by itself.
 
 ```bash
-docker compose up dev
+docker compose up --build dev
 ```
 
 Open http://localhost:5173. The first start takes a minute while it installs packages.

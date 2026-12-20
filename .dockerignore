@@ -4,6 +4,6 @@ dist
 .vercel
 .env*
 *.log
-Dockerfile
+Dockerfile*
 docker-compose.yml
 .dockerignore
