@@ -1,28 +1,50 @@
 import React, { useMemo, useState } from 'react';
 import { ExternalLink, Github } from 'lucide-react';
-import { projects, type Project } from '../data/content';
+import { projects, type Logo, type Project } from '../data/content';
 import Reveal from './Reveal';
 
 const tabs = ['All', 'Full-Stack', 'UI/UX', 'Branding'] as const;
 type Tab = (typeof tabs)[number];
 
+const ProjectLogo: React.FC<{ logo: Logo }> = ({ logo }) => {
+  if (logo.kind === 'image') {
+    return (
+      <img
+        src={logo.src}
+        alt={logo.alt}
+        loading="lazy"
+        className="h-full max-h-36 w-auto max-w-[80%] object-contain transition-transform duration-500 group-hover:scale-105"
+      />
+    );
+  }
+  const Icon = logo.icon;
+  return (
+    <div className="flex max-w-[85%] items-center gap-3 transition-transform duration-500 group-hover:scale-105" aria-hidden>
+      {Icon && (
+        <span
+          className={`grid shrink-0 place-items-center ${logo.iconBg ? 'h-14 w-14 rounded-2xl' : ''}`}
+          style={{ background: logo.iconBg, color: logo.iconColor }}
+        >
+          <Icon size={logo.iconBg ? 28 : 44} />
+        </span>
+      )}
+      <span
+        className={`font-black leading-tight tracking-tight ${logo.name.length > 14 ? 'text-xl' : 'text-3xl'}`}
+        style={{ color: logo.color }}
+      >
+        {logo.name}
+      </span>
+    </div>
+  );
+};
+
 const Card: React.FC<{ p: Project }> = ({ p }) => (
   <article className="group flex h-full flex-col overflow-hidden rounded-[2rem] bg-butter text-cocoa transition-transform duration-300 hover:-translate-y-1.5">
-    <div className="relative m-3 mb-0 h-52 overflow-hidden rounded-[1.5rem] bg-cream">
-      {p.image ? (
-        <img
-          src={p.image}
-          alt={p.title}
-          loading="lazy"
-          className={`h-full w-full transition-transform duration-700 group-hover:scale-105 ${
-            p.imageFit === 'contain' ? 'object-contain p-3' : 'object-cover'
-          }`}
-        />
-      ) : (
-        <div className="grid h-full w-full place-items-center bg-flame">
-          <span className="display text-7xl text-onflame">{p.title.charAt(0).toLowerCase()}</span>
-        </div>
-      )}
+    <div
+      className="relative m-3 mb-0 grid h-52 place-items-center overflow-hidden rounded-[1.5rem] ring-1 ring-inset ring-black/5"
+      style={{ background: p.logo.bg }}
+    >
+      <ProjectLogo logo={p.logo} />
       {p.status && <span className="pill absolute left-3 top-3 bg-cocoa text-butter">{p.status}</span>}
     </div>
     <div className="flex flex-1 flex-col p-6">

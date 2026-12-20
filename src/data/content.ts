@@ -6,8 +6,13 @@ import communityUi from '../assets/image4.jpg';
 import communityCard from '../assets/image3.jpg';
 import bitsCommunity from '../assets/image.png';
 import grabbitApp from '../assets/image5.jpg';
-import michuShot from '../assets/michu.jpg';
-import addisToursShot from '../assets/addis-tours.jpg';
+import grabbitLogo from '../assets/logos/grabbit.png';
+import myConsultingMark from '../assets/logos/my-consulting.png';
+import duoMark from '../assets/logos/duo-creations.jpg';
+import addisGuideLogo from '../assets/logos/addis-guide.png';
+import type { ComponentType } from 'react';
+import { Bus, Clapperboard, GraduationCap, LayoutDashboard, Shirt, Sparkles, Zap } from 'lucide-react';
+import { MichuHouse } from '../components/BrandIcons';
 
 export const about = {
   tagline: 'Creative Thinker. Problem Solver. Project Builder.',
@@ -127,6 +132,21 @@ export const education = {
 
 export type Category = 'Full-Stack' | 'UI/UX' | 'Branding';
 
+// What sits at the top of a project card.
+//  image – the project's real logo file, shown on `bg`
+//  mark  – an icon + name, drawn in the project's own colours
+export type Logo =
+  | { kind: 'image'; src: string; bg: string; alt: string }
+  | {
+      kind: 'mark';
+      icon?: ComponentType<{ size?: number; className?: string }>; // leave out for a name-only wordmark
+      name: string;
+      bg: string; // card top background
+      color: string; // name colour
+      iconColor: string;
+      iconBg?: string; // optional rounded tile behind the icon
+    };
+
 export type Project = {
   id: string;
   title: string;
@@ -134,8 +154,7 @@ export type Project = {
   status?: string;
   description: string;
   tags: string[];
-  image?: string;
-  imageFit?: 'cover' | 'contain';
+  logo: Logo;
   codeUrl?: string;
   liveUrl?: string;
   liveLabel?: string;
@@ -151,7 +170,7 @@ export const projects: Project[] = [
     description:
       'A stay finder for Ethiopia built on real OpenStreetMap data: 2,592 hotels, apartments and guest houses across 118 towns, with Amharic names and owner listings.',
     tags: ['Node.js', 'JavaScript', 'OpenStreetMap', 'Amharic'],
-    image: michuShot,
+    logo: { kind: 'mark', icon: MichuHouse, name: 'michu', bg: '#ffffff', color: '#d62828', iconColor: '#d62828' },
     codeUrl: 'https://github.com/dagmawitmoges/michu-api',
   },
   {
@@ -162,7 +181,19 @@ export const projects: Project[] = [
     description:
       'Vehicle request and dispatch platform with separate dashboards for staff, dispatchers, drivers, supervisors and admins, plus trip reports and Excel export.',
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Google OAuth', 'Recharts'],
+    logo: { kind: 'mark', icon: Bus, name: 'Transport Unit', bg: '#eef3f8', color: '#0f2a44', iconColor: '#ffffff', iconBg: '#0f2a44' },
     codeUrl: 'https://github.com/dagmawitmoges/transport-unit-',
+  },
+  {
+    id: 'grabbit',
+    title: 'GRABBIT — Surplus Food App',
+    category: 'Full-Stack',
+    status: 'Mobile App',
+    description:
+      'A food-rescue marketplace where nearby cafés and bakeries sell surplus food as discounted "Magic Bags": Flutter customer and vendor apps, and a React + Supabase admin dashboard.',
+    tags: ['Flutter', 'Riverpod', 'React', 'Supabase'],
+    logo: { kind: 'image', src: grabbitLogo, bg: '#1b4332', alt: 'GRABBIT logo' },
+    codeUrl: 'https://github.com/dagmawitmoges/GRABBIT',
   },
   {
     id: 'my-consulting',
@@ -172,7 +203,7 @@ export const projects: Project[] = [
     description:
       'Professional portfolio website for MY Consulting, an engineering and architectural firm showcasing projects, services, and core expertise.',
     tags: ['Next.js', 'Tailwind CSS', 'TypeScript', 'Vercel'],
-    image: myConsultingSite,
+    logo: { kind: 'image', src: myConsultingMark, bg: '#ffffff', alt: 'MY Consultant logo' },
     liveUrl: 'https://my-consulting-portfolio.vercel.app/',
   },
   {
@@ -183,8 +214,19 @@ export const projects: Project[] = [
     description:
       'Responsive tour-guide site for a local Addis Ababa guide: city tours, food and coffee, culture and day trips, with scroll animations and video reels.',
     tags: ['React', 'Vite', 'CSS', 'Responsive'],
-    image: addisToursShot,
+    logo: { kind: 'image', src: addisGuideLogo, bg: '#fdf1db', alt: 'The Addis Guide logo' },
     codeUrl: 'https://github.com/dagmawitmoges/Addis-Tour-Guide',
+  },
+  {
+    id: 'fashion-house',
+    title: 'All-in-One Fashion House',
+    category: 'Full-Stack',
+    status: 'Web App',
+    description:
+      'Fashion house platform: a shop with cart, custom-design requests, fitting appointments, and an admin dashboard for products, orders, customers and bookings.',
+    tags: ['React', 'TypeScript', 'Zustand', 'Stripe', 'Framer Motion'],
+    logo: { kind: 'mark', icon: Sparkles, name: 'All-in-One Fashion House', bg: '#ffffff', color: '#1e293b', iconColor: '#f59e0b' },
+    codeUrl: 'https://github.com/dagmawitmoges/All-In-One',
   },
   {
     id: 'gopay',
@@ -194,6 +236,7 @@ export const projects: Project[] = [
     description:
       'Marketing site for a digital payments app: features, how it works, API showcase and customer carousel, with smooth motion between sections.',
     tags: ['React', 'TypeScript', 'Framer Motion'],
+    logo: { kind: 'mark', icon: Zap, name: 'GoPay', bg: '#ffffff', color: '#111827', iconColor: '#ffffff', iconBg: '#2563eb' },
     codeUrl: 'https://github.com/dagmawitmoges/gopay',
   },
   {
@@ -203,19 +246,8 @@ export const projects: Project[] = [
     status: 'Practice Build',
     description: 'Movie picker and interactive seat map: choose a film, select seats and see the total update live.',
     tags: ['React', 'TypeScript'],
+    logo: { kind: 'mark', icon: Clapperboard, name: 'Cinema', bg: '#18181b', color: '#fafafa', iconColor: '#18181b', iconBg: '#facc15' },
     codeUrl: 'https://github.com/dagmawitmoges/cinema-reservation-react-app',
-  },
-  {
-    id: 'grabbit',
-    title: 'GRABBIT — Surplus Food App',
-    category: 'Full-Stack',
-    status: 'Mobile App',
-    description:
-      'A food-rescue marketplace where nearby cafés and bakeries sell surplus food as discounted "Magic Bags": Flutter customer and vendor apps, and a React + Supabase admin dashboard.',
-    tags: ['Flutter', 'Riverpod', 'React', 'Supabase'],
-    image: grabbitApp,
-    imageFit: 'contain',
-    codeUrl: 'https://github.com/dagmawitmoges/GRABBIT',
   },
   {
     id: 'erp',
@@ -224,6 +256,7 @@ export const projects: Project[] = [
     status: 'BITS College',
     description: 'Built and optimized internal management modules — including the pricelist module — for college operations.',
     tags: ['React', 'TypeScript', 'Node.js'],
+    logo: { kind: 'mark', icon: GraduationCap, name: 'College ERP', bg: '#eef2ff', color: '#1e1b4b', iconColor: '#ffffff', iconBg: '#4338ca' },
   },
   {
     id: 'modish',
@@ -233,18 +266,7 @@ export const projects: Project[] = [
     description:
       'Fashion-tech platform combining AI-driven style recommendations with a sustainable marketplace and virtual try-on experiences.',
     tags: ['Next.js', 'Supabase', 'AI/ML', 'Framer Motion'],
-    image: 'https://images.pexels.com/photos/1884581/pexels-photo-1884581.jpeg?auto=compress&cs=tinysrgb&w=600',
-  },
-  {
-    id: 'community-ui',
-    title: 'Community Platform UI',
-    category: 'UI/UX',
-    status: 'Concept',
-    description: 'A modern community dashboard focused on discoverability and events.',
-    tags: ['Figma'],
-    image: bitsCommunity,
-    liveUrl: 'https://community-frontend-git-integration-bete77.vercel.app/',
-    liveLabel: 'View Design',
+    logo: { kind: 'mark', icon: Shirt, name: 'Modish Co.', bg: '#fdf2f8', color: '#500724', iconColor: '#ffffff', iconBg: '#be185d' },
   },
   {
     id: 'fashion-dashboard',
@@ -253,6 +275,7 @@ export const projects: Project[] = [
     status: 'In Progress',
     description: 'Dashboard for stylists to manage looks, inventory, and client appointments.',
     tags: ['Figma'],
+    logo: { kind: 'mark', icon: LayoutDashboard, name: 'Stylist Dashboard', bg: '#f5f3ff', color: '#2e1065', iconColor: '#ffffff', iconBg: '#7c3aed' },
   },
   {
     id: 'duo-creations',
@@ -261,8 +284,7 @@ export const projects: Project[] = [
     status: 'Live',
     description: 'A playful, minimal identity designed to communicate collaborative creativity.',
     tags: ['Figma', 'Illustrator', 'React', 'Next.js'],
-    image: duoLogo,
-    imageFit: 'contain',
+    logo: { kind: 'image', src: duoMark, bg: '#ffffff', alt: 'Duo Creations logo' },
     liveUrl: 'https://duo-creations-portfolio.vercel.app/',
     liveLabel: 'Visit Site',
   },
@@ -273,6 +295,7 @@ export const projects: Project[] = [
     status: 'In Concept',
     description: 'Bold and modern mark for a lifestyle brand.',
     tags: ['Figma', 'Illustrator'],
+    logo: { kind: 'mark', name: 'gishmar', bg: '#111111', color: '#ffffff', iconColor: '#ffffff' },
   },
 ];
 
