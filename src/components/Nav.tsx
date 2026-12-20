@@ -41,7 +41,7 @@ const Nav: React.FC = () => {
           ))}
         </ul>
         <a href="#contact" className="btn-flame hidden !px-5 !py-2 md:inline-flex">
-          hire me
+          let's collaborate
         </a>
         <button
           onClick={() => setOpen(!open)}
