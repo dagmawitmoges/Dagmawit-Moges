@@ -118,10 +118,10 @@ const Contact: React.FC = () => {
               )}
             </div>
 
-            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-600 to-accent-500 p-7 text-white">
-              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/20 blur-2xl" />
-              <h4 className="relative text-xl font-semibold">Work With Me</h4>
-              <p className="relative mt-2 text-sm text-white/85">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-600 to-accent-500 p-7 text-onbrand">
+              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-onbrand/20 blur-2xl" />
+              <h4 className="relative text-xl font-semibold text-onbrand">Work With Me</h4>
+              <p className="relative mt-2 text-sm text-onbrand/85">
                 Available for freelance projects and consulting opportunities.
               </p>
               {profile.fiverr && (
@@ -129,7 +129,7 @@ const Contact: React.FC = () => {
                   href={profile.fiverr}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative mt-5 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-brand-700 transition hover:-translate-y-0.5"
+                  className="relative mt-5 inline-flex items-center gap-2 rounded-lg bg-onbrand px-4 py-2 text-sm font-semibold text-brand-700 transition hover:-translate-y-0.5"
                 >
                   View Fiverr Profile <ExternalLink size={14} />
                 </a>

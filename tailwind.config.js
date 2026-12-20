@@ -15,14 +15,24 @@ export default {
         brand: family('brand'),
         accent: family('accent'),
         pop: family('pop'),
-        // Dark surfaces
+        // Page and card surfaces (dark or light, set by the theme)
         ink: {
-          950: '#07070c',
-          900: '#0b0b14',
-          800: '#12121f',
-          700: '#1c1c2e',
-          600: '#2a2a40',
+          950: 'rgb(var(--ink-950) / <alpha-value>)',
+          900: 'rgb(var(--ink-900) / <alpha-value>)',
+          800: 'rgb(var(--ink-800) / <alpha-value>)',
+          700: 'rgb(var(--ink-700) / <alpha-value>)',
+          600: 'rgb(var(--ink-600) / <alpha-value>)',
         },
+        // "white" = strongest text color (white on dark themes, deep color on light themes)
+        white: 'rgb(var(--fg) / <alpha-value>)',
+        // Body / muted / faint text
+        slate: {
+          300: 'rgb(var(--text-300) / <alpha-value>)',
+          400: 'rgb(var(--text-400) / <alpha-value>)',
+          500: 'rgb(var(--text-500) / <alpha-value>)',
+        },
+        // Text on solid brand-colored buttons and badges
+        onbrand: 'rgb(var(--on-brand) / <alpha-value>)',
       },
       keyframes: {
         fadeIn: {

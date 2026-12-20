@@ -139,7 +139,7 @@ const ProjectCard: React.FC<{ p: Project }> = ({ p }) => (
       <div className="absolute left-4 top-4 flex gap-2">
         <span className="chip border-white/20 bg-ink-950/60 text-white backdrop-blur">{p.category}</span>
         {p.status && (
-          <span className="chip border-transparent bg-gradient-to-r from-brand-600 to-accent-500 text-white">{p.status}</span>
+          <span className="chip border-transparent bg-gradient-to-r from-brand-600 to-accent-500 text-onbrand">{p.status}</span>
         )}
       </div>
     </div>
@@ -205,7 +205,7 @@ const Projects: React.FC = () => {
                 aria-pressed={active === t}
                 className={`rounded-full px-5 py-2 text-sm font-medium transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-300 ${
                   active === t
-                    ? 'bg-gradient-to-r from-brand-600 to-accent-500 text-white shadow-lg shadow-brand-600/30'
+                    ? 'bg-gradient-to-r from-brand-600 to-accent-500 text-onbrand shadow-lg shadow-brand-600/30'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >

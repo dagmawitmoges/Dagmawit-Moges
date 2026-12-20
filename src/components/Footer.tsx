@@ -41,7 +41,7 @@ const Footer: React.FC = () => {
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-all hover:-translate-y-0.5 hover:bg-gradient-to-br hover:from-brand-600 hover:to-accent-500 hover:text-white"
+                  className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-all hover:-translate-y-0.5 hover:bg-gradient-to-br hover:from-brand-600 hover:to-accent-500 hover:text-onbrand"
                 >
                   <Icon size={18} />
                 </a>

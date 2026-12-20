@@ -98,7 +98,7 @@ const Experience: React.FC = () => (
         {/* Education + leadership */}
         <div className="space-y-5 lg:sticky lg:top-28 lg:self-start">
           <Reveal className="glow-card p-6">
-            <div className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-brand-600 to-accent-500 text-white">
+            <div className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-brand-600 to-accent-500 text-onbrand">
               <GraduationCap size={20} />
             </div>
             <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">Education · 01/2026</p>

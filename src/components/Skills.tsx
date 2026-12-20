@@ -50,7 +50,7 @@ const Skills: React.FC = () => (
         {skillCategories.map(({ title, icon: Icon, skills }, idx) => (
           <Reveal key={title} delay={idx * 80} className="glow-card p-7">
             <div className="mb-5 flex items-center gap-3">
-              <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-brand-600 to-accent-500 text-white">
+              <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-brand-600 to-accent-500 text-onbrand">
                 <Icon size={20} />
               </div>
               <h3 className="text-xl font-semibold">{title}</h3>
@@ -69,7 +69,7 @@ const Skills: React.FC = () => (
       <Reveal className="mt-5 grid gap-5 sm:grid-cols-3">
         {specialties.map(({ icon: Icon, label }) => (
           <div key={label} className="glow-card group flex items-center gap-4 p-5">
-            <div className="grid h-11 w-11 place-items-center rounded-xl bg-white/5 text-accent-300 ring-1 ring-white/10 transition-colors duration-300 group-hover:bg-brand-600 group-hover:text-white">
+            <div className="grid h-11 w-11 place-items-center rounded-xl bg-white/5 text-accent-300 ring-1 ring-white/10 transition-colors duration-300 group-hover:bg-brand-600 group-hover:text-onbrand">
               <Icon size={20} />
             </div>
             <p className="font-medium text-white">{label}</p>

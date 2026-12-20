@@ -37,9 +37,11 @@ const ThemePicker: React.FC = () => {
                   }`}
                 >
                   <span
-                    className="h-7 w-12 shrink-0 rounded-lg"
+                    className="flex h-7 w-12 shrink-0 overflow-hidden rounded-lg ring-1 ring-white/10"
                     style={{ background: `linear-gradient(90deg, ${t.brand[500]}, ${t.pop[400]}, ${t.accent[400]})` }}
-                  />
+                  >
+                    {t.surface && <span className="ml-auto h-full w-3" style={{ background: t.surface.card }} />}
+                  </span>
                   <span className="flex-1">{t.name}</span>
                   {current === t.id && <Check size={16} />}
                 </button>

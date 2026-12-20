@@ -6,12 +6,48 @@
 
 type Shades = Record<200 | 300 | 400 | 500 | 600 | 700, string>;
 
+// Page background, cards and text. Dark themes share one; light themes bring their own.
+type Surface = {
+  ink: Record<950 | 900 | 800 | 700 | 600, string>; // 950 = page background, 900/800 = inputs & image frames
+  fg: string; // headings and strongest text
+  text: Record<300 | 400 | 500, string>; // body, muted, faint text
+  onBrand: string; // text on solid brand-colored buttons
+  card: string; // card background
+  cardAlpha: number; // card opacity
+  grid: string; // faint background grid lines
+};
+
 export type Theme = {
   id: string;
   name: string;
   brand: Shades;
   accent: Shades;
   pop: Shades;
+  surface?: Surface; // leave out for the default dark look
+};
+
+const darkSurface: Surface = {
+  ink: { 950: '#07070c', 900: '#0b0b14', 800: '#12121f', 700: '#1c1c2e', 600: '#2a2a40' },
+  fg: '#ffffff',
+  text: { 300: '#cbd5e1', 400: '#94a3b8', 500: '#64748b' },
+  onBrand: '#ffffff',
+  card: '#ffffff',
+  cardAlpha: 0.04,
+  grid: '#ffffff',
+};
+
+// Burgundy & cream: light, fashion-editorial look
+const burgundy: Shades = { 200: '#8c2232', 300: '#7a1a29', 400: '#8f2436', 500: '#7a1426', 600: '#6b0f1f', 700: '#560a17' };
+const caramel: Shades = { 200: '#7a4f1f', 300: '#8a5a24', 400: '#a0712f', 500: '#b5874a', 600: '#8a5a24', 700: '#6e4519' };
+const mauve: Shades = { 200: '#9e4a5a', 300: '#a14d5e', 400: '#b0606f', 500: '#9c3d50', 600: '#7f2b3c', 700: '#66202f' };
+const creamSurface: Surface = {
+  ink: { 950: '#c4b199', 900: '#f6eddc', 800: '#e3d3b8', 700: '#d6c4a6', 600: '#bfa98a' },
+  fg: '#3a0812',
+  text: { 300: '#3f2a22', 400: '#5a4234', 500: '#6e5545' },
+  onBrand: '#f6eddc',
+  card: '#efe4cf',
+  cardAlpha: 0.92,
+  grid: '#6b0f1f',
 };
 
 const violet: Shades = { 200: '#ddd6fe', 300: '#c4b5fd', 400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9' };
@@ -31,6 +67,7 @@ const yellow: Shades = { 200: '#fef08a', 300: '#fde047', 400: '#facc15', 500: '#
 
 export const themes: Theme[] = [
   { id: 'violet-cyan', name: 'Violet → Cyan', brand: violet, accent: cyan, pop: fuchsia },
+  { id: 'burgundy-cream', name: 'Burgundy & Cream (light)', brand: burgundy, accent: caramel, pop: mauve, surface: creamSurface },
   { id: 'sunset', name: 'Sunset (Rose → Orange)', brand: rose, accent: orange, pop: amber },
   { id: 'emerald-gold', name: 'Emerald & Gold', brand: emerald, accent: amber, pop: teal },
   { id: 'ocean', name: 'Ocean (Blue → Teal)', brand: blue, accent: teal, pop: indigo },
@@ -55,7 +92,16 @@ export function applyTheme(id: string) {
       root.style.setProperty(`--${family}-${shade}`, toChannels(hex));
     });
   });
-  root.style.setProperty('--theme-color', theme.brand[500]);
+  const surface = theme.surface ?? darkSurface;
+  const set = (name: string, hex: string) => root.style.setProperty(name, toChannels(hex));
+  Object.entries(surface.ink).forEach(([shade, hex]) => set(`--ink-${shade}`, hex));
+  Object.entries(surface.text).forEach(([shade, hex]) => set(`--text-${shade}`, hex));
+  set('--fg', surface.fg);
+  set('--on-brand', surface.onBrand);
+  set('--card', surface.card);
+  set('--grid', surface.grid);
+  root.style.setProperty('--card-alpha', String(surface.cardAlpha));
+  root.style.colorScheme = theme.surface ? 'light' : 'dark';
   return theme.id;
 }
 
