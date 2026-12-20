@@ -22,5 +22,8 @@ services:
   web:
     build:
       context: .
+      args:
+        # Shows the colour picker locally. Set VITE_THEME_PICKER=false to hide it.
+        VITE_THEME_PICKER: ${VITE_THEME_PICKER:-true}
     ports:
       - "8080:80"
