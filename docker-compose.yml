@@ -22,7 +22,5 @@ services:
   web:
     build:
       context: .
-      args:
-        VITE_THEME_PICKER: "false"
     ports:
       - "8080:80"

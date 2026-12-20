@@ -1,90 +1,45 @@
 import React from 'react';
-import { Code2, Database, Globe, Palette, Server, Smartphone, Users } from 'lucide-react';
-import SectionHeading from './SectionHeading';
+import { highlights, skills } from '../data/content';
 import Reveal from './Reveal';
 
-const skillCategories = [
-  {
-    title: 'Frontend Development',
-    icon: Code2,
-    skills: ['React', 'Next.js', 'Tailwind CSS', 'TypeScript', 'Framer Motion'],
-  },
-  {
-    title: 'Backend & Database',
-    icon: Server,
-    skills: ['Node.js', 'Express', 'Supabase', 'PostgreSQL', 'MySQL', 'REST APIs'],
-  },
-  {
-    title: 'Design & UX',
-    icon: Palette,
-    skills: ['UI/UX Design', 'Figma', 'Adobe Creative Suite', 'Responsive Design', 'Design Systems'],
-  },
-  {
-    title: 'Business & Leadership',
-    icon: Users,
-    skills: ['Project Management', 'Agile & Scrum', 'Technical Writing', 'Team Leadership', 'Strategic Planning'],
-  },
-];
-
-const specialties = [
-  { icon: Globe, label: 'Web Development' },
-  { icon: Smartphone, label: 'Mobile-First Design' },
-  { icon: Database, label: 'Database Architecture' },
-];
-
-const marquee = [
-  'React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'Supabase', 'PostgreSQL',
-  'MySQL', 'Python', 'Figma', 'Git & GitHub', 'JIRA', 'Framer Motion',
-];
-
 const Skills: React.FC = () => (
-  <section id="skills" className="py-24">
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <SectionHeading
-        eyebrow="Skills"
-        title={<>Skills & <span className="text-gradient">Expertise</span></>}
-        subtitle="A comprehensive toolkit for building exceptional digital experiences"
-      />
+  <section id="skills" className="bg-cocoa py-16 md:py-24">
+    <div className="mx-auto grid max-w-6xl gap-14 px-5 sm:px-8 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <Reveal>
+          <h2 className="display text-6xl text-flame md:text-8xl">skills &</h2>
+          <h2 className="display text-6xl text-butter md:text-8xl">expertise</h2>
+          <p className="mt-5 max-w-md text-cream/70">
+            A comprehensive toolkit for building exceptional digital experiences.
+          </p>
+        </Reveal>
 
-      <div className="grid gap-5 md:grid-cols-2">
-        {skillCategories.map(({ title, icon: Icon, skills }, idx) => (
-          <Reveal key={title} delay={idx * 80} className="glow-card p-7">
-            <div className="mb-5 flex items-center gap-3">
-              <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-brand-600 to-accent-500 text-onbrand">
-                <Icon size={20} />
-              </div>
-              <h3 className="text-xl font-semibold">{title}</h3>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {skills.map((s) => (
-                <span key={s} className="chip px-3.5 py-1.5 text-sm hover:border-accent-300/50 hover:text-white">
-                  {s}
-                </span>
-              ))}
-            </div>
-          </Reveal>
-        ))}
+        <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {skills.map((s, i) => (
+            <Reveal key={s.title} delay={i * 80}>
+              <h3 className="mb-3 text-lg font-extrabold italic text-butter">{s.title}</h3>
+              <ul className="space-y-1.5 text-sm text-cream/80">
+                {s.items.map((item) => (
+                  <li key={item} className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-flame" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+        </div>
       </div>
 
-      <Reveal className="mt-5 grid gap-5 sm:grid-cols-3">
-        {specialties.map(({ icon: Icon, label }) => (
-          <div key={label} className="glow-card group flex items-center gap-4 p-5">
-            <div className="grid h-11 w-11 place-items-center rounded-xl bg-white/5 text-accent-300 ring-1 ring-white/10 transition-colors duration-300 group-hover:bg-brand-600 group-hover:text-onbrand">
-              <Icon size={20} />
-            </div>
-            <p className="font-medium text-white">{label}</p>
-          </div>
-        ))}
-      </Reveal>
-    </div>
-
-    {/* Sliding tech strip */}
-    <div className="relative mt-16 overflow-hidden py-2 [mask-image:linear-gradient(90deg,transparent,black_15%,black_85%,transparent)]">
-      <div className="flex w-max animate-marquee gap-4 hover:[animation-play-state:paused]">
-        {[...marquee, ...marquee].map((t, i) => (
-          <span key={i} aria-hidden={i >= marquee.length} className="chip whitespace-nowrap px-5 py-2 text-sm">
-            {t}
-          </span>
+      {/* Speech bubbles */}
+      <div className="flex flex-col justify-center gap-10">
+        {highlights.map((h, i) => (
+          <Reveal key={h.by} delay={i * 100} className={i % 2 ? 'lg:ml-10' : 'lg:mr-6'}>
+            <figure>
+              <blockquote className="bubble text-[15px] font-semibold leading-relaxed">{h.quote}</blockquote>
+              <figcaption className="mt-5 pl-4 text-sm font-extrabold text-flame">{h.by}</figcaption>
+            </figure>
+          </Reveal>
         ))}
       </div>
     </div>

@@ -14,7 +14,6 @@ docker compose up --build dev
 ```
 
 Open http://localhost:5173. The first start takes a minute while it installs packages.
-The color theme button (bottom-right) is visible in this mode.
 
 **Production mode**: the same optimized files Vercel serves, behind nginx.
 
@@ -40,9 +39,8 @@ npm run dev
 | What | File |
 |---|---|
 | Email, phone, LinkedIn, GitHub, Fiverr, photo | `src/data/profile.ts` |
-| Site colors (pick a theme, or add your own) | `src/data/themes.ts`, set `DEFAULT_THEME` |
-| Projects | `src/components/Projects.tsx` |
-| Experience timeline | `src/components/Experience.tsx` |
+| All text: about, skills, experience, projects, vision posts | `src/data/content.ts` |
+| Colors and fonts | `tailwind.config.js` |
 | Page title and link preview text | `index.html` |
 
 ## Optional settings
@@ -50,6 +48,5 @@ npm run dev
 | Variable | What it does |
 |---|---|
 | `VITE_CONTACT_ENDPOINT` | Form endpoint (for example from Formspree) so the contact form sends messages straight to your inbox. Without it, the form opens the visitor's email app. |
-| `VITE_THEME_PICKER` | Set to `true` to show the color theme button in a production build. |
 
 Set them in Vercel under **Settings → Environment Variables**, or as build args in `docker-compose.yml`.
