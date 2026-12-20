@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import ModeToggle from './ModeToggle';
 
 const links = [
   { label: 'about', href: '#about' },
@@ -40,17 +41,20 @@ const Nav: React.FC = () => {
             </li>
           ))}
         </ul>
-        <a href="#contact" className="btn-flame hidden !px-5 !py-2 md:inline-flex">
-          let's collaborate
-        </a>
-        <button
-          onClick={() => setOpen(!open)}
-          className="p-2 text-cream md:hidden"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="flex items-center gap-2">
+          <ModeToggle />
+          <a href="#contact" className="btn-flame hidden !px-5 !py-2 md:inline-flex">
+            let's collaborate
+          </a>
+          <button
+            onClick={() => setOpen(!open)}
+            className="p-2 text-cream md:hidden"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </nav>
       {open && (
         <div className="border-t border-cream/10 px-5 pb-4 md:hidden">

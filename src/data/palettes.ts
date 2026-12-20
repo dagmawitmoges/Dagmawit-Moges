@@ -19,10 +19,24 @@ export type Palette = {
   cream: string;
   ink: string;
   onAccent: string;
+  // Exact values for the shades that are normally worked out automatically.
+  overrides?: Partial<Record<'cocoa-light' | 'cocoa-dark' | 'flame-dark' | 'butter-light', string>>;
 };
 
 export const palettes: Palette[] = [
   { id: 'cocoa', name: 'Cocoa & Flame', base: '#3a1c13', accent: '#ff5b14', light: '#f7eba6', cream: '#fff7dc', ink: '#d9480f', onAccent: '#fff7dc' },
+  // The same colours flipped: cream where it was brown, brown where it was cream.
+  {
+    id: 'cocoa-light',
+    name: 'Cocoa & Flame (light)',
+    base: '#fff4e0',
+    accent: '#f2550f',
+    light: '#3a1c13',
+    cream: '#3a1c13',
+    ink: '#ff7a3d',
+    onAccent: '#2a120b',
+    overrides: { 'cocoa-light': '#fffaf0', 'cocoa-dark': '#f3e3c4', 'flame-dark': '#d94a0c', 'butter-light': '#4a2519' },
+  },
 
   // Your favourites so far
   { id: 'navy', name: 'Navy & Sun', base: '#0f1e3d', accent: '#ffc21a', light: '#f3efe2', cream: '#fffbf0', ink: '#a86b00', onAccent: '#0f1e3d' },
@@ -46,6 +60,8 @@ export const palettes: Palette[] = [
 ];
 
 export const DEFAULT_PALETTE = 'cocoa';
+// The light/dark button in the nav switches between DEFAULT_PALETTE and this one.
+export const LIGHT_PALETTE = 'cocoa-light';
 
 // Show the colour picker in `npm run dev`, or in a build made with VITE_THEME_PICKER=true.
 export const SHOW_PALETTE_PICKER = import.meta.env.DEV || import.meta.env.VITE_THEME_PICKER === 'true';
@@ -75,17 +91,21 @@ export const applyPalette = (id: string) => {
     ink: rgb(p.ink),
     onflame: rgb(p.onAccent),
   };
+  Object.entries(p.overrides ?? {}).forEach(([k, hex]) => (vars[k] = rgb(hex)));
   const root = document.documentElement;
   Object.entries(vars).forEach(([k, val]) => root.style.setProperty(`--${k}`, triple(val)));
+  root.style.colorScheme = p.id === LIGHT_PALETTE ? 'light' : 'dark';
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', p.base);
+  window.dispatchEvent(new CustomEvent('palettechange', { detail: p.id }));
   return p;
 };
 
 export const initialPalette = () => {
-  if (!SHOW_PALETTE_PICKER) return DEFAULT_PALETTE;
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && palettes.some((p) => p.id === saved)) return saved;
+    // Visitors can only choose dark or light; the full list is for the picker.
+    const allowed = SHOW_PALETTE_PICKER ? palettes.map((p) => p.id) : [DEFAULT_PALETTE, LIGHT_PALETTE];
+    if (saved && allowed.includes(saved)) return saved;
   } catch {
     /* storage blocked */
   }

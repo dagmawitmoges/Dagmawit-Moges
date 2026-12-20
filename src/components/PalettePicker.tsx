@@ -8,6 +8,13 @@ const PalettePicker: React.FC = () => {
   const [active, setActive] = useState(initialPalette);
   const panel = useRef<HTMLDivElement>(null);
 
+  // Stay in sync when the light/dark button changes the palette.
+  useEffect(() => {
+    const onChange = (e: Event) => setActive((e as CustomEvent<string>).detail);
+    window.addEventListener('palettechange', onChange);
+    return () => window.removeEventListener('palettechange', onChange);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);

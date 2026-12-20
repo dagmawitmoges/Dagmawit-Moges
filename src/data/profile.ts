@@ -6,8 +6,7 @@ export const profile = {
   role: 'Software Engineer',
   location: 'Addis Ababa, Ethiopia',
 
-  // TODO: replace with your real email address
-  email: 'dagmawitmoges@email.com',
+  email: 'dagmawitmogesali@gmail.com',
 
   phoneDisplay: '+251 904 660 026',
   phoneLink: 'tel:+251904660026',
