@@ -1,314 +1,221 @@
 import React, { useState } from 'react';
-import { 
-  Mail, 
-  Linkedin, 
-  Github, 
-  Send, 
-  MapPin, 
-  Phone,
-  ExternalLink 
-} from 'lucide-react';
+import { CheckCircle2, ExternalLink, Github, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react';
+import SectionHeading from './SectionHeading';
+import Reveal from './Reveal';
+import { profile } from '../data/profile';
+
+const projectTypes = [
+  'Web Development',
+  'Mobile App Development',
+  'Fashion-Tech Solutions',
+  'Healthcare Systems',
+  'UI/UX Design',
+  'Technical Consulting',
+  'Other',
+];
+
+// Set VITE_CONTACT_ENDPOINT (e.g. https://formspree.io/f/your_form_id) in Vercel's environment variables
+// to receive messages directly. Without it, the form opens the visitor's email app instead.
+const ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined;
+
+const empty = { name: '', email: '', subject: '', message: '' };
 
 const Contact: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
+  const [form, setForm] = useState(empty);
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  // Configure this env variable in your Vite env (.env) when you deploy.
-  // Example: VITE_CONTACT_ENDPOINT=https://formspree.io/f/your_form_id
-  const ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined;
+  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // If an endpoint is configured (e.g., Formspree), POST the form data there.
-    if (ENDPOINT) {
-      setStatus('sending');
-      setErrorMessage(null);
 
-      const payload = new FormData();
-      payload.append('name', formData.name);
-      payload.append('email', formData.email);
-      payload.append('subject', formData.subject);
-      payload.append('message', formData.message);
-
-      fetch(ENDPOINT, {
-        method: 'POST',
-        body: payload,
-        headers: {
-          // Let Formspree or similar handle the Accept header
-          Accept: 'application/json'
-        }
-      })
-        .then(async (res) => {
-          if (res.ok) {
-            setStatus('success');
-            setFormData({ name: '', email: '', subject: '', message: '' });
-          } else {
-            const text = await res.text();
-            setStatus('error');
-            setErrorMessage(text || 'Failed to send message');
-          }
-        })
-        .catch((err) => {
-          setStatus('error');
-          setErrorMessage(err.message || 'Network error');
-        });
-
+    if (!ENDPOINT) {
+      const body = `Name: ${form.name}\n\n${form.message}\n\nReply to: ${form.email}`;
+      window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
+        form.subject || 'New contact'
+      )}&body=${encodeURIComponent(body)}`;
       return;
     }
 
-    // Fallback: open user's mail client via mailto: (not ideal but works without server)
-    const mailto = `mailto:dagmawitmoges@email.com?subject=${encodeURIComponent(
-      formData.subject || 'New contact'
-    )}&body=${encodeURIComponent(`Name: ${formData.name}\n\n${formData.message}\n\nReply to: ${formData.email}`)}`;
-    window.location.href = mailto;
-    setFormData({ name: '', email: '', subject: '', message: '' });
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    setStatus('sending');
+    setError(null);
+    try {
+      const payload = new FormData();
+      Object.entries(form).forEach(([k, v]) => payload.append(k, v));
+      const res = await fetch(ENDPOINT, { method: 'POST', body: payload, headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error((await res.text()) || 'Failed to send message');
+      setStatus('success');
+      setForm(empty);
+    } catch (err) {
+      setStatus('error');
+      setError(err instanceof Error ? err.message : 'Network error');
+    }
   };
 
   const contactInfo = [
-    {
-      icon: <Mail size={20} />,
-      label: "Email",
-      value: "dagmawitmoges@email.com",
-      href: "mailto:dagmawitmoges@email.com"
-    },
-    {
-      icon: <Phone size={20} />,
-      label: "Phone",
-      value: "+251 904660026",
-      href: "tel:+251xxxxxxxxx"
-    },
-    {
-      icon: <MapPin size={20} />,
-      label: "Location",
-      value: "Addis Ababa, Ethiopia",
-      href: null
-    }
+    { icon: Mail, label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
+    { icon: Phone, label: 'Phone', value: profile.phoneDisplay, href: profile.phoneLink },
+    { icon: MapPin, label: 'Location', value: profile.location, href: '' },
   ];
 
-  const socialLinks = [
-    {
-      icon: <Linkedin size={20} />,
-      label: "LinkedIn",
-      href: "#https://www.linkedin.com/in/dagmawit-moges-ali-8b355b291/",
-      color: "hover:text-blue-600"
-    },
-    {
-      icon: <Github size={20} />,
-      label: "GitHub",
-      href: "#",
-      color: "hover:text-gray-800"
-    },
-    {
-      icon: <ExternalLink size={20} />,
-      label: "Fiverr",
-      href: "#",
-      color: "hover:text-green-600"
-    }
-  ];
-
-  const projectTypes = [
-    "Web Development",
-    "Mobile App Development",
-    "Fashion-Tech Solutions",
-    "Healthcare Systems",
-   "UI/UX Design",
-    "Technical Consulting",
-    "Other"
-  ];
+  const socials = [
+    { icon: Linkedin, label: 'LinkedIn', href: profile.linkedin },
+    { icon: Github, label: 'GitHub', href: profile.github },
+    { icon: ExternalLink, label: 'Fiverr', href: profile.fiverr },
+  ].filter((s) => s.href);
 
   return (
-    <section id="contact" className="py-20 bg-cream-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="font-playfair text-4xl md:text-5xl font-bold text-navy-900 mb-6">
-            Let's Work Together
-          </h2>
-          <p className="text-lg text-navy-600 max-w-2xl mx-auto">
-            Ready to turn your vision into reality? Let's discuss how we can create something exceptional together.
-          </p>
-        </div>
+    <section id="contact" className="py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Contact"
+          title={<>Let's Work <span className="text-gradient">Together</span></>}
+          subtitle="Ready to turn your vision into reality? Let's discuss how we can create something exceptional together."
+        />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          {/* Contact Information */}
-          <div className="lg:col-span-1 space-y-8">
-            <div>
-              <h3 className="font-playfair text-2xl font-bold text-navy-900 mb-6">
-                Get in Touch
-              </h3>
-              <div className="space-y-4">
-                {contactInfo.map((info, index) => (
-                  <div key={index} className="flex items-center gap-4">
-                    <div className="bg-vintage-100 p-3 rounded-lg text-vintage-600">
-                      {info.icon}
-                    </div>
-                    <div>
-                      <p className="text-sm text-navy-500 font-medium">{info.label}</p>
-                      {info.href ? (
-                        <a
-                          href={info.href}
-                          className="text-navy-700 hover:text-vintage-600 transition-colors duration-200"
-                        >
-                          {info.value}
-                        </a>
-                      ) : (
-                        <p className="text-navy-700">{info.value}</p>
-                      )}
-                    </div>
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.6fr]">
+          <Reveal className="space-y-6">
+            <div className="glow-card space-y-5 p-7">
+              <h3 className="text-xl font-semibold">Get in Touch</h3>
+              {contactInfo.map(({ icon: Icon, label, value, href }) => (
+                <div key={label} className="flex items-center gap-4">
+                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-600/30 to-cyan-500/30 text-cyan-200 ring-1 ring-white/10">
+                    <Icon size={18} />
                   </div>
-                ))}
-              </div>
+                  <div className="min-w-0">
+                    <p className="text-xs uppercase tracking-wider text-slate-500">{label}</p>
+                    {href ? (
+                      <a href={href} className="break-all text-white transition-colors hover:text-cyan-300">
+                        {value}
+                      </a>
+                    ) : (
+                      <p className="text-white">{value}</p>
+                    )}
+                  </div>
+                </div>
+              ))}
+
+              {socials.length > 0 && (
+                <div className="border-t border-white/10 pt-5">
+                  <p className="mb-3 text-sm font-medium text-slate-400">Follow me</p>
+                  <div className="flex gap-3">
+                    {socials.map(({ icon: Icon, label, href }) => (
+                      <a
+                        key={label}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={label}
+                        className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-all hover:-translate-y-0.5 hover:border-cyan-300/50 hover:text-white"
+                      >
+                        <Icon size={18} />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
-            <div>
-              <h4 className="font-semibold text-navy-900 mb-4">Follow Me</h4>
-              <div className="flex gap-4">
-                {socialLinks.map((social, index) => (
-                  <a
-                    key={index}
-                    href={social.href}
-                    className={`bg-white p-3 rounded-lg text-navy-600 ${social.color} transition-all duration-200 hover:shadow-md`}
-                    aria-label={social.label}
-                  >
-                    {social.icon}
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div className="bg-navy-900 p-6 rounded-lg text-white">
-              <h4 className="font-playfair text-xl font-bold mb-3">
-                Work With Me
-              </h4>
-              <p className="text-cream-200 text-sm mb-4">
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-violet-600 to-cyan-500 p-7 text-white">
+              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/20 blur-2xl" />
+              <h4 className="relative text-xl font-semibold">Work With Me</h4>
+              <p className="relative mt-2 text-sm text-white/85">
                 Available for freelance projects and consulting opportunities.
               </p>
-              <a
-                href="#"
-                className="inline-flex items-center gap-2 bg-vintage-600 text-white px-4 py-2 rounded-sm text-sm font-medium hover:bg-vintage-700 transition-colors duration-200"
-              >
-                View Fiverr Profile
-                <ExternalLink size={14} />
-              </a>
+              {profile.fiverr && (
+                <a
+                  href={profile.fiverr}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative mt-5 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-violet-700 transition hover:-translate-y-0.5"
+                >
+                  View Fiverr Profile <ExternalLink size={14} />
+                </a>
+              )}
             </div>
-          </div>
+          </Reveal>
 
-          {/* Contact Form */}
-          <div className="lg:col-span-2">
-            <form onSubmit={handleSubmit} className="bg-white p-8 rounded-lg shadow-sm">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-navy-700 mb-2">
-                    Your Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 border border-cream-300 rounded-lg focus:ring-2 focus:ring-vintage-200 focus:border-vintage-400 transition-colors duration-200"
-                    placeholder="Enter your full name"
-                  />
+          <Reveal delay={100}>
+            <form onSubmit={onSubmit} className="glass space-y-5 p-7 md:p-8">
+              <div className="grid gap-5 md:grid-cols-2">
+                <div className="field">
+                  <input id="name" name="name" value={form.name} onChange={onChange} required placeholder="Your name" />
+                  <label htmlFor="name">Your Name *</label>
                 </div>
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-navy-700 mb-2">
-                    Email Address *
-                  </label>
+                <div className="field">
                   <input
-                    type="email"
                     id="email"
                     name="email"
-                    value={formData.email}
-                    onChange={handleChange}
+                    type="email"
+                    value={form.email}
+                    onChange={onChange}
                     required
-                    className="w-full px-4 py-3 border border-cream-300 rounded-lg focus:ring-2 focus:ring-vintage-200 focus:border-vintage-400 transition-colors duration-200"
-                    placeholder="your.email@example.com"
+                    placeholder="you@example.com"
                   />
+                  <label htmlFor="email">Email Address *</label>
                 </div>
               </div>
 
-              <div className="mb-6">
-                <label htmlFor="subject" className="block text-sm font-medium text-navy-700 mb-2">
+              <div>
+                <label htmlFor="subject" className="mb-2 block text-sm text-slate-400">
                   Project Type
                 </label>
                 <select
                   id="subject"
                   name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 border border-cream-300 rounded-lg focus:ring-2 focus:ring-vintage-200 focus:border-vintage-400 transition-colors duration-200"
+                  value={form.subject}
+                  onChange={onChange}
+                  className="w-full rounded-xl border border-white/10 bg-ink-900/70 px-4 py-3.5 text-white outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-500/20"
                 >
                   <option value="">Select a project type</option>
-                  {projectTypes.map((type, index) => (
-                    <option key={index} value={type}>
-                      {type}
+                  {projectTypes.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
                     </option>
                   ))}
                 </select>
               </div>
 
-              <div className="mb-8">
-                <label htmlFor="message" className="block text-sm font-medium text-navy-700 mb-2">
-                  Project Details 
-                </label>
+              <div className="field">
                 <textarea
                   id="message"
                   name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
                   rows={6}
-                  className="w-full px-4 py-3 border border-cream-300 rounded-lg focus:ring-2 focus:ring-vintage-200 focus:border-vintage-400 transition-colors duration-200"
-                  placeholder="Tell me about your project, timeline, budget, and any specific requirements..."
+                  value={form.message}
+                  onChange={onChange}
+                  required
+                  placeholder="Tell me about your project"
                 />
+                <label htmlFor="message">Project Details * — timeline, budget, requirements</label>
               </div>
 
-              <button
-                type="submit"
-                className="w-full bg-navy-900 text-white py-4 rounded-lg font-medium hover:bg-vintage-700 transition-all duration-300 flex items-center justify-center gap-2 group"
-              >
+              <button type="submit" disabled={status === 'sending'} className="btn-glow group w-full !py-4 disabled:opacity-70">
                 {status === 'sending' ? (
                   <>
-                    <svg className="animate-spin h-5 w-5 text-white" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
-                    </svg>
+                    <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
                     Sending...
                   </>
                 ) : (
                   <>
-                    <Send size={20} />
+                    <Send size={18} className="transition-transform duration-300 group-hover:-rotate-12 group-hover:translate-x-1" />
                     Send Message
-                    <span className="group-hover:translate-x-1 transition-transform duration-200">→</span>
                   </>
                 )}
               </button>
 
-              <p className="text-sm text-navy-500 mt-4 text-center">
+              <p className="text-center text-sm text-slate-500">
                 I typically respond within 24 hours. Looking forward to hearing from you!
               </p>
               {status === 'success' && (
-                <p className="text-sm text-green-600 mt-4 text-center">Thanks — your message has been sent.</p>
+                <p className="flex items-center justify-center gap-2 text-sm text-emerald-400">
+                  <CheckCircle2 size={16} /> Thanks — your message has been sent.
+                </p>
               )}
-              {status === 'error' && (
-                <p className="text-sm text-red-600 mt-4 text-center">Error sending message: {errorMessage}</p>
-              )}
+              {status === 'error' && <p className="text-center text-sm text-rose-400">Error sending message: {error}</p>}
             </form>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
