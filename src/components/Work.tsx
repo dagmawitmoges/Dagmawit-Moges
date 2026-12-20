@@ -1,42 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { ExternalLink, Github } from 'lucide-react';
-import { projects, type Logo, type Project } from '../data/content';
+import { projects, type Project } from '../data/content';
+import ProjectLogo from './ProjectLogo';
 import Reveal from './Reveal';
 
 const tabs = ['All', 'Full-Stack', 'UI/UX', 'Branding'] as const;
 type Tab = (typeof tabs)[number];
-
-const ProjectLogo: React.FC<{ logo: Logo }> = ({ logo }) => {
-  if (logo.kind === 'image') {
-    return (
-      <img
-        src={logo.src}
-        alt={logo.alt}
-        loading="lazy"
-        className="h-full max-h-36 w-auto max-w-[80%] object-contain transition-transform duration-500 group-hover:scale-105"
-      />
-    );
-  }
-  const Icon = logo.icon;
-  return (
-    <div className="flex max-w-[85%] items-center gap-3 transition-transform duration-500 group-hover:scale-105" aria-hidden>
-      {Icon && (
-        <span
-          className={`grid shrink-0 place-items-center ${logo.iconBg ? 'h-14 w-14 rounded-2xl' : ''}`}
-          style={{ background: logo.iconBg, color: logo.iconColor }}
-        >
-          <Icon size={logo.iconBg ? 28 : 44} />
-        </span>
-      )}
-      <span
-        className={`font-black leading-tight tracking-tight ${logo.name.length > 14 ? 'text-xl' : 'text-3xl'}`}
-        style={{ color: logo.color }}
-      >
-        {logo.name}
-      </span>
-    </div>
-  );
-};
 
 const Card: React.FC<{ p: Project }> = ({ p }) => (
   <article className="group flex h-full flex-col overflow-hidden rounded-[2rem] bg-butter text-cocoa transition-transform duration-300 hover:-translate-y-1.5">

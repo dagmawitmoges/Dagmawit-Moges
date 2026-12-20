@@ -1,11 +1,4 @@
 // All the text on the site lives here, so you can edit it in one place.
-import myConsultingLogo from '../assets/ny.jpg';
-import myConsultingSite from '../assets/image1.png';
-import duoLogo from '../assets/image2.jpg';
-import communityUi from '../assets/image4.jpg';
-import communityCard from '../assets/image3.jpg';
-import bitsCommunity from '../assets/image.png';
-import grabbitApp from '../assets/image5.jpg';
 import grabbitLogo from '../assets/logos/grabbit.png';
 import myConsultingMark from '../assets/logos/my-consulting.png';
 import duoMark from '../assets/logos/duo-creations.jpg';
@@ -25,15 +18,9 @@ export const about = {
   ],
 };
 
-export const collage = [
-  { src: myConsultingSite, label: 'MY Consulting Website', href: 'https://my-consulting-portfolio.vercel.app/' },
-  { src: grabbitApp, label: 'GRABBIT app', href: 'https://github.com/dagmawitmoges/GRABBIT' },
-  { src: duoLogo, label: 'Duo Creations identity', href: 'https://duo-creations-portfolio.vercel.app/' },
-  { src: bitsCommunity, label: 'BITS Community UI', href: 'https://community-frontend-git-integration-bete77.vercel.app/' },
-  { src: myConsultingLogo, label: 'MY Consulting logo', href: 'https://my-consulting-portfolio.vercel.app/' },
-  { src: communityUi, label: 'Community Platform UI', href: 'https://community-frontend-git-integration-bete77.vercel.app/' },
-  { src: communityCard, label: 'Community project', href: 'https://community-frontend-git-integration-bete77.vercel.app/' },
-];
+// The logo wall under the intro: project ids from `projects` below, in display order.
+// The first tile is the big one.
+export const collage = ['grabbit', 'michu', 'addis-tours', 'my-consulting', 'duo-creations', 'gopay', 'fashion-house'];
 
 export const toolStrip = ['React', 'Next.js', 'TypeScript', 'Node.js', 'Figma', 'Supabase'];
 
