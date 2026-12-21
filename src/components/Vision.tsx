@@ -1,5 +1,5 @@
 import React from 'react';
-import { posts } from '../data/content';
+import { focus } from '../data/content';
 import Reveal from './Reveal';
 
 const Vision: React.FC = () => (
@@ -8,7 +8,7 @@ const Vision: React.FC = () => (
       <Reveal>
         <h2 className="display text-6xl text-onflame md:text-8xl">my vision</h2>
         <p className="mt-4 max-w-lg font-semibold text-cocoa/80">
-          Thoughts on the future of technology, design, and meaningful innovation
+          What drives the way I build: design, impact, and technology that fits where it's used
         </p>
       </Reveal>
 
@@ -24,17 +24,11 @@ const Vision: React.FC = () => (
       </Reveal>
 
       <div className="mt-6 grid gap-5 md:grid-cols-2">
-        {posts.map((p, i) => (
-          <Reveal key={p.title} delay={(i % 2) * 80} className="flex flex-col rounded-[2rem] bg-cream p-7">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-              <span className="pill bg-cocoa text-butter">{p.category}</span>
-              <span className="text-cocoa/60">
-                {p.date} · {p.readTime}
-              </span>
-            </div>
-            <h3 className="mt-4 text-2xl font-extrabold leading-tight">{p.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-cocoa/80">{p.excerpt}</p>
-            <p className="mt-auto pt-5 text-sm font-bold italic text-ink">full article coming soon</p>
+        {focus.map((f, i) => (
+          <Reveal key={f.title} delay={(i % 2) * 80} className="flex flex-col rounded-[2rem] bg-cream p-7">
+            <span className="pill w-fit bg-cocoa text-butter">{f.tag}</span>
+            <h3 className="mt-4 text-2xl font-extrabold leading-tight">{f.title}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-cocoa/80">{f.text}</p>
           </Reveal>
         ))}
       </div>

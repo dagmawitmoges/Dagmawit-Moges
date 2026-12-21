@@ -1,16 +1,9 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUp, Heart } from 'lucide-react';
+import { pages } from '../data/nav';
 import { profile } from '../data/profile';
 import { services } from '../data/content';
-
-const links = [
-  { label: 'about', href: '#about' },
-  { label: 'skills', href: '#skills' },
-  { label: 'experience', href: '#experience' },
-  { label: 'work', href: '#work' },
-  { label: 'vision', href: '#vision' },
-  { label: 'contact', href: '#contact' },
-];
 
 const Footer: React.FC = () => (
   <footer className="overflow-hidden bg-cocoa pt-16 text-cream">
@@ -26,11 +19,11 @@ const Footer: React.FC = () => (
         <div>
           <p className="mb-3 font-extrabold italic text-butter">Quick Links</p>
           <ul className="space-y-1.5 text-sm">
-            {links.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} className="text-cream/70 hover:text-flame">
+            {pages.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to} className="text-cream/70 hover:text-flame">
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -50,9 +43,12 @@ const Footer: React.FC = () => (
         <p className="flex items-center gap-1.5">
           Made with <Heart size={15} className="fill-flame text-flame" /> in Addis Ababa
         </p>
-        <a href="#top" className="inline-flex items-center gap-1.5 hover:text-flame">
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="inline-flex items-center gap-1.5 hover:text-flame"
+        >
           back to top <ArrowUp size={15} />
-        </a>
+        </button>
       </div>
     </div>
     <p aria-hidden className="display -mb-[3vw] select-none text-center text-[16vw] text-flame/15">dagmawit</p>

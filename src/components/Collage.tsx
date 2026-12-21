@@ -18,17 +18,18 @@ const spans = [
 const tiles = collage.map((id) => projects.find((p) => p.id === id)).filter((p) => p !== undefined);
 
 const Collage: React.FC = () => (
-  <section className="bg-cocoa py-12 md:py-16" aria-label="Project logos">
+  <section id="more" className="scroll-mt-16 bg-cocoa py-12 md:py-16" aria-label="Project logos">
     <div className="mx-auto max-w-6xl px-5 sm:px-8">
       <Reveal className="grid auto-rows-[150px] grid-cols-2 gap-3 md:auto-rows-[190px] md:grid-cols-4">
         {tiles.map((p, i) => {
-          const href = p.liveUrl ?? p.codeUrl ?? '#work';
-          const external = href.startsWith('http');
+          const href = p.liveUrl ?? p.codeUrl;
+          if (!href) return null;
           return (
             <a
               key={p.id}
               href={href}
-              {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label={p.title}
               className={`group relative grid place-items-center overflow-hidden rounded-3xl ring-1 ring-inset ring-black/5 ${spans[i] ?? ''}`}
               style={{ background: p.logo.bg }}

@@ -60,13 +60,13 @@ const Hero: React.FC = () => {
         </div>
       </div>
 
-      <a
-        href="#about"
-        aria-label="Scroll to About"
+      <button
+        onClick={() => document.getElementById('more')?.scrollIntoView({ behavior: 'smooth' })}
+        aria-label="Scroll down"
         className="absolute bottom-6 left-1/2 -translate-x-1/2 animate-bounce text-cream/50 hover:text-flame"
       >
         <ArrowDown size={24} />
-      </a>
+      </button>
     </section>
   );
 };

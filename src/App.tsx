@@ -1,35 +1,30 @@
-import Nav from './components/Nav';
-import Hero from './components/Hero';
-import Intro from './components/Intro';
-import Collage from './components/Collage';
-import ToolStrip from './components/ToolStrip';
-import Skills from './components/Skills';
-import Experience from './components/Experience';
-import Work from './components/Work';
-import Vision from './components/Vision';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import PalettePicker from './components/PalettePicker';
-import { SHOW_PALETTE_PICKER } from './data/palettes';
+import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout';
+import Home from './pages/Home';
+import About from './pages/About';
+import WorkPage from './pages/WorkPage';
+import ExperiencePage from './pages/ExperiencePage';
+import ContactPage from './pages/ContactPage';
+import NotFound from './pages/NotFound';
+
+// Clean URLs (/work) on Vercel and Docker. Static previews that cannot rewrite URLs
+// build with VITE_HASH_ROUTER=true and get /#/work instead.
+const Router = import.meta.env.VITE_HASH_ROUTER === 'true' ? HashRouter : BrowserRouter;
 
 function App() {
   return (
-    <div className="min-h-screen overflow-x-clip">
-      <Nav />
-      <main>
-        <Hero />
-        <Intro />
-        <Collage />
-        <ToolStrip />
-        <Skills />
-        <Experience />
-        <Work />
-        <Vision />
-        <Contact />
-      </main>
-      <Footer />
-      {SHOW_PALETTE_PICKER && <PalettePicker />}
-    </div>
+    <Router>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="about" element={<About />} />
+          <Route path="work" element={<WorkPage />} />
+          <Route path="experience" element={<ExperiencePage />} />
+          <Route path="contact" element={<ContactPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </Router>
   );
 }
 

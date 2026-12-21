@@ -298,38 +298,27 @@ export const projects: Project[] = [
   },
 ];
 
-export const posts = [
+// The four cards in the orange "my vision" section on the home page.
+export const focus = [
   {
-    title: 'Why Style Matters in Tech',
-    excerpt:
-      "In a world where functionality often overshadows form, I believe that beautiful design isn't just nice to have — it's essential for creating meaningful user experiences.",
-    date: 'Dec 2024',
-    readTime: '5 min read',
-    category: 'Design Philosophy',
+    tag: 'design',
+    title: 'Style matters in tech',
+    text: "Beautiful design isn't a nice-to-have. It's what turns working software into something people enjoy using.",
   },
   {
-    title: 'The Future of AI in Ethiopia',
-    excerpt:
-      'Exploring how artificial intelligence can transform healthcare, education, and economic opportunities across Ethiopia while preserving our rich cultural heritage.',
-    date: 'Nov 2024',
-    readTime: '8 min read',
-    category: 'Technology & Culture',
+    tag: 'ethiopia',
+    title: 'Technology built for Ethiopia',
+    text: 'From stays in 118 towns to transport for the African Union, I like building tools that fit how people here actually live and work.',
   },
   {
-    title: 'Building Meaningful Digital Solutions',
-    excerpt:
-      "Every line of code should serve a purpose. Here's how I approach building solutions that don't just solve problems, but create lasting positive impact.",
-    date: 'Oct 2024',
-    readTime: '6 min read',
-    category: 'Development',
+    tag: 'impact',
+    title: 'Every line should serve a purpose',
+    text: 'I start from the problem, not the stack: clear goals, simple flows, and solutions that keep working after launch.',
   },
   {
-    title: 'Women in Fashion-Tech',
-    excerpt:
-      "The intersection of fashion and technology offers unprecedented opportunities for women to lead innovation. Let's explore the crossover that's changing both industries.",
-    date: 'Sep 2024',
-    readTime: '7 min read',
-    category: 'Industry Insights',
+    tag: 'people',
+    title: 'Women in tech & fashion-tech',
+    text: 'I co-founded Duo Creations and have led student communities because I want more women building, leading and designing in tech.',
   },
 ];
 

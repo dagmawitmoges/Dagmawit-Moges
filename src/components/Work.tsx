@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ExternalLink, Github } from 'lucide-react';
 import { projects, type Project } from '../data/content';
 import ProjectLogo from './ProjectLogo';
@@ -45,35 +46,49 @@ const Card: React.FC<{ p: Project }> = ({ p }) => (
   </article>
 );
 
-const Work: React.FC = () => {
+// Projects shown on the home page, in this order.
+const FEATURED = ['michu', 'transport', 'grabbit'];
+
+const Work: React.FC<{ featuredOnly?: boolean }> = ({ featuredOnly = false }) => {
   const [active, setActive] = useState<Tab>('All');
-  const shown = useMemo(() => (active === 'All' ? projects : projects.filter((p) => p.category === active)), [active]);
+  const shown = useMemo(() => {
+    if (featuredOnly) return FEATURED.map((id) => projects.find((p) => p.id === id)).filter((p) => p !== undefined);
+    return active === 'All' ? projects : projects.filter((p) => p.category === active);
+  }, [active, featuredOnly]);
 
   return (
-    <section id="work" className="bg-cocoa py-16 md:py-24">
+    <section id={featuredOnly ? 'featured' : 'work'} className="bg-cocoa py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h2 className="display text-6xl text-flame md:text-8xl">featured</h2>
+            <h2 className="display text-6xl text-flame md:text-8xl">{featuredOnly ? 'featured' : 'all my'}</h2>
             <h2 className="display text-6xl text-butter md:text-8xl">projects</h2>
             <p className="mt-4 max-w-md text-cream/70">
-              Selected work across full-stack development, UI/UX design, and branding.
+              {featuredOnly
+                ? 'A few things I have built recently. There is more on the work page.'
+                : 'Selected work across full-stack development, UI/UX design, and branding.'}
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {tabs.map((t) => (
-              <button
-                key={t}
-                onClick={() => setActive(t)}
-                aria-pressed={active === t}
-                className={`rounded-full px-5 py-2 text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-flame/50 ${
-                  active === t ? 'bg-flame text-onflame' : 'bg-cream/10 text-cream hover:bg-cream/20'
-                }`}
-              >
-                {t.toLowerCase()}
-              </button>
-            ))}
-          </div>
+          {featuredOnly ? (
+            <Link to="/work" className="btn-outline text-cream hover:bg-cream hover:text-cocoa">
+              see all {projects.length} projects →
+            </Link>
+          ) : (
+            <div className="flex flex-wrap gap-2">
+              {tabs.map((t) => (
+                <button
+                  key={t}
+                  onClick={() => setActive(t)}
+                  aria-pressed={active === t}
+                  className={`rounded-full px-5 py-2 text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-flame/50 ${
+                    active === t ? 'bg-flame text-onflame' : 'bg-cream/10 text-cream hover:bg-cream/20'
+                  }`}
+                >
+                  {t.toLowerCase()}
+                </button>
+              ))}
+            </div>
+          )}
         </Reveal>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -84,11 +99,13 @@ const Work: React.FC = () => {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
-          <a href="#contact" className="btn-flame">
-            let's build something amazing →
-          </a>
-        </div>
+        {!featuredOnly && (
+          <div className="mt-12 text-center">
+            <Link to="/contact" className="btn-flame">
+              let's build something amazing →
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

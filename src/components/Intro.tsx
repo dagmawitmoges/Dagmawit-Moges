@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Download, Github, Linkedin, MapPin } from 'lucide-react';
 import cv from '../assets/Dagmawit-Moges-CV-2025-11-10.pdf';
 import { profile } from '../data/profile';
@@ -54,9 +55,9 @@ const Intro: React.FC = () => (
         </div>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#contact" className="btn-cocoa">
+          <Link to="/contact" className="btn-cocoa">
             get in touch →
-          </a>
+          </Link>
           <a href={cv} download="Dagmawit_Moges_CV.pdf" className="btn-outline text-cocoa hover:bg-cocoa hover:text-butter">
             <Download size={16} /> download cv
           </a>

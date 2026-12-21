@@ -42,7 +42,9 @@ npm run dev
 | All text: about, skills, experience, projects, vision posts | `src/data/content.ts` |
 | Colour combinations (8 palettes) and which one visitors see (`DEFAULT_PALETTE`) | `src/data/palettes.ts` |
 | Fonts | `tailwind.config.js` |
-| Page title and link preview text | `index.html` |
+| Pages, menu order and tab titles | `src/data/nav.ts` (pages themselves: `src/pages/`) |
+| Projects shown on the home page | `FEATURED` in `src/components/Work.tsx` |
+| Link preview text | `index.html` |
 
 ## Optional settings
 
